@@ -2,6 +2,7 @@
 
 ## Version 2.1
 
+- `Data Export` Fix picklist value autocomplete not suggesting values for `NOT IN` clauses [issue #1488](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1488) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Popup` Display Flow record details, including Id, Name, Created, and Modified information [feature #1471](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1471) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Data Import` Add a Paste button in the data input box that reads the clipboard and loads it into the import table [feature #1475](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1475) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `API Debug Stats` Fix statistics being shared across all orgs by storing them separately per org, and improve the UI [feature #1477](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1477) (contribution by [Prem Kumar](https://github.com/prem-k-r))
