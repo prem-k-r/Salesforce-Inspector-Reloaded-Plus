@@ -65,6 +65,9 @@ class Model {
   }
 
   title() {
+    if (this.progress == "working" || this.progress == "loading") {
+      return "(Loading) Metadata";
+    }
     return "Metadata";
   }
 
@@ -264,7 +267,6 @@ class Model {
       );
 
       logMsg("(Finished)");
-      this.spinnerCount--;
 
       // Process the ZIP response
       let zipBin = Uint8Array.from(atob(res.zipFile), c => c.charCodeAt(0));
@@ -282,6 +284,9 @@ class Model {
       this.didUpdate();
     } catch (e) {
       this.logError(e);
+    } finally {
+      this.spinnerCount = Math.max(0, this.spinnerCount - 1);
+      this.didUpdate();
     }
   }
 
@@ -1049,8 +1054,8 @@ class App extends React.Component {
               h("svg", {className: "slds-icon slds-input__icon slds-input__icon_left filter-icon", "aria-hidden": "true"},
                 h("use", {xlinkHref: "symbols.svg#search"})
               ),
-              h("input", {className: "slds-input filter-input", "aria-label": "Filter metadata", disabled: model.metadataObjects?.length == 0, placeholder: "Filter", onChange: this.onMetadataFilterInput, ref: "metadataFilter"}),
-              this.state.filterHasText ? h("button", {type: "button", className: "slds-button slds-button_icon slds-input__icon slds-input__icon_right filter-icon filter-clear", title: "Clear filter", "aria-label": "Clear filter", onClick: this.onClearAndFocusFilter},
+              h("input", {className: "slds-input filter-input", "aria-label": "Filter metadata", disabled: model.metadataObjects?.length == 0, placeholder: "Filter", value: model.metadataFilter, onChange: this.onMetadataFilterInput, ref: "metadataFilter"}),
+              model.metadataFilter ? h("button", {type: "button", className: "slds-button slds-button_icon slds-input__icon slds-input__icon_right filter-icon filter-clear", title: "Clear filter", "aria-label": "Clear filter", onClick: this.onClearAndFocusFilter},
                 h("svg", {className: "slds-button__icon", "aria-hidden": "true"},
                   h("use", {xlinkHref: "symbols.svg#clear"})
                 )
