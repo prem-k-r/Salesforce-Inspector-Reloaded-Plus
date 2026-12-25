@@ -1108,7 +1108,7 @@ class Model {
         sobjectName = fromKeywordMatch[1];
         isAfterFrom = false;
       } else {
-        let title = findKeywordMatch || graphKeywordMatch ? "" : "\"from\" keyword not found";
+        let title = !query.trim() || findKeywordMatch || graphKeywordMatch ? "" : "\"from\" keyword not found";
         vm.autocompleteResults = {
           sobjectName: "",
           title,
@@ -2712,6 +2712,9 @@ class App extends React.Component {
     this.autocompleteResultsCont = null;
     this.onAutocompleteWheel = this.onAutocompleteWheel.bind(this);
     this.setAutocompleteResultsRef = this.setAutocompleteResultsRef.bind(this);
+    this.queryTabsCont = null;
+    this.onQueryTabsWheel = this.onQueryTabsWheel.bind(this);
+    this.setQueryTabsRef = this.setQueryTabsRef.bind(this);
     this.onTabNameEdit = this.onTabNameEdit.bind(this);
     this.onTabNameSubmit = this.onTabNameSubmit.bind(this);
     this.onTabDragStart = this.onTabDragStart.bind(this);
@@ -3164,6 +3167,27 @@ class App extends React.Component {
     }
   }
 
+  onQueryTabsWheel(event) {
+    const el = this.queryTabsCont;
+    if (el && el.scrollWidth > el.clientWidth && event.deltaY !== 0) {
+      event.preventDefault();
+      el.scrollLeft += event.deltaY;
+    }
+  }
+
+  setQueryTabsRef(el) {
+    if (this.queryTabsCont === el) {
+      return;
+    }
+    if (this.queryTabsCont) {
+      this.queryTabsCont.removeEventListener("wheel", this.onQueryTabsWheel);
+    }
+    this.queryTabsCont = el;
+    if (el) {
+      el.addEventListener("wheel", this.onQueryTabsWheel, {passive: false});
+    }
+  }
+
   componentDidMount() {
     let { model } = this.props;
     let queryInput = this.refs.query;
@@ -3476,6 +3500,10 @@ class App extends React.Component {
       this.autocompleteResultsCont.removeEventListener("wheel", this.onAutocompleteWheel);
       this.autocompleteResultsCont = null;
     }
+    if (this.queryTabsCont) {
+      this.queryTabsCont.removeEventListener("wheel", this.onQueryTabsWheel);
+      this.queryTabsCont = null;
+    }
     if (this.removeBulkStorageListener) {
       this.removeBulkStorageListener();
     }
@@ -3742,11 +3770,12 @@ class App extends React.Component {
             h("div", {},
             ),
             h("div", {className: "query-controls"},
-              h("h3", {className: "slds-text-heading_small slds-m-bottom_none slds-m-left_xxx-small"}, "Export Query"),
-              h("div", {className: "query-history-controls"},
-                this.renderQuerySection()
+              h("h3", {className: "slds-text-heading_small slds-m-bottom_none slds-m-left_xxx-small slds-m-right_small"}, "Export Query"),
+              h("div", {className: "query-history-controls slds-grid slds-grid_vertical-align-center"},
+                this.renderQuerySection(),
+                h("button", {type: "button", disabled: isQueryEmpty, onClick: this.saveFlow.open, title: "Add query to saved history", className: "slds-button slds-button_neutral slds-m-left_x-small"}, "Save Query")
               ),
-              h("div", {className: "slds-grid slds-grid_vertical-align-center slds-col_bump-left"},
+              h("div", {className: "slds-grid slds-grid_vertical-align-center slds-col_bump-left slds-m-right_x-small"},
                 h("label", {className: "slds-checkbox_toggle slds-grid sfir-inline-toggle", title: model.supportsQueryAll() ? "Include deleted and archived records" : "The Tooling API has no queryAll equivalent"},
                   h("span", {className: "slds-form-element__label slds-m-bottom_none"}, "Deleted/Archived Records"),
                   h("input", {
@@ -3768,6 +3797,7 @@ class App extends React.Component {
             ),
             h("div", {
               className: "query-tabs",
+              ref: this.setQueryTabsRef,
               onDragLeave: this.onTabDragLeave
             },
               model.queryTabs.map((tab, index) =>
@@ -3775,6 +3805,12 @@ class App extends React.Component {
                   key: index,
                   className: `query-tab ${index === model.activeTabIndex ? "active" : ""} ${this.state.draggedTabIndex === index ? "dragging" : ""} ${this.state.dropTargetIndex === index ? "drop-target" : ""}`,
                   onClick: e => this.onTabClick(e, index),
+                  onMouseDown: e => {
+                    if (e.button === 1) {
+                      e.preventDefault();
+                      this.onRemoveTab(e, index);
+                    }
+                  },
                   draggable: true,
                   onDragStart: e => this.onTabDragStart(e, index),
                   onDragOver: e => this.onTabDragOver(e, index),
@@ -3886,20 +3922,17 @@ class App extends React.Component {
                     }, "Run Export")
                   ),
                   h("li", {className: "slds-button-group-item"},
-                    h("button", {tabIndex: 3, type: "button", disabled: isQueryEmpty, onClick: this.saveFlow.open, title: "Add query to saved history", className: "slds-button slds-button_neutral"}, "Save Query")
+                    isOptionEnabled("export-query", this.state.hideButtonsOption) ? h("button", {tabIndex: 3, onClick: this.onCopyQuery, title: "Copy query url", className: "slds-button slds-button_neutral copy-id"}, "Export Query") : null
                   ),
                   h("li", {className: "slds-button-group-item"},
-                    isOptionEnabled("export-query", this.state.hideButtonsOption) ? h("button", {tabIndex: 4, onClick: this.onCopyQuery, title: "Copy query url", className: "slds-button slds-button_neutral copy-id"}, "Export Query") : null
+                    h("button", {tabIndex: 4, onClick: this.onQueryPlan, title: "Run Query Plan", className: "slds-button slds-button_neutral"}, "Query Plan")
                   ),
                   h("li", {className: "slds-button-group-item"},
-                    h("button", {tabIndex: 5, onClick: this.onQueryPlan, title: "Run Query Plan", className: "slds-button slds-button_neutral"}, "Query Plan")
-                  ),
-                  h("li", {className: "slds-button-group-item"},
-                    h("a", {tabIndex: 6, className: "slds-button slds-button_neutral", hidden: !model.autocompleteResults.sobjectName, href: model.showDescribeUrl(), target: "_blank", title: "Show field info for the " + model.autocompleteResults.sobjectName + " object"}, model.autocompleteResults.sobjectName + " Field Info")
+                    h("a", {tabIndex: 5, className: "slds-button slds-button_neutral", hidden: !model.autocompleteResults.sobjectName, href: model.showDescribeUrl(), target: "_blank", title: "Show field info for the " + model.autocompleteResults.sobjectName + " object"}, model.autocompleteResults.sobjectName + " Field Info")
                   ),
                   h("li", {className: "slds-button-group-item"},
                     h("div", {className: "slds-dropdown-trigger"},
-                      h("button", {tabIndex: 7, href: "#", className: showSuggestions && model.expandAutocomplete ? "slds-button slds-button_icon slds-button_icon-more toggle contract" : "slds-button slds-button_icon slds-button_icon-more toggle expand", onClick: this.onToggleExpand, title: "Show all suggestions or only the first line"},
+                      h("button", {tabIndex: 6, href: "#", className: showSuggestions && model.expandAutocomplete ? "slds-button slds-button_icon slds-button_icon-more toggle contract" : "slds-button slds-button_icon slds-button_icon-more toggle expand", onClick: this.onToggleExpand, title: "Show all suggestions or only the first line"},
                         h("div", {className: "button-icon"}),
                         h("div", {className: "button-toggle-icon"})
                       )
@@ -3936,6 +3969,7 @@ class App extends React.Component {
               h("p", { className: "slds-m-bottom_x-small" }, "Press Ctrl+' to wrap the selected text in single quotes, or remove them if already present."),
               h("p", { className: "slds-m-bottom_x-small" }, "Press Ctrl+Enter or F5 to execute the export."),
               h("p", {}, "Those shortcuts can be customized in chrome://extensions/shortcuts"),
+              h("p", {className: "slds-m-bottom_x-small"}, "In the query search bar, type ? to list queried objects (e.g. ?Account type to search Account queries for \"type\")."),
               h("p", { className: "slds-m-bottom_x-small" }, "Supports the full SOQL language. The columns in the CSV output depend on the returned data. Using subqueries may cause the output to grow rapidly."),
               h("p", { className: "slds-m-bottom_x-small" }, "For large result sets, pick Bulk API 2.0. The query then runs asynchronously on Salesforce and the result is downloaded straight to a CSV file instead of being rendered into the table, which is what usually freezes the tab. The job keeps running if you close or reload this page, and is picked back up when you return. Threads do not apply, since Salesforce parallelises bulk queries server-side.")
             ),
