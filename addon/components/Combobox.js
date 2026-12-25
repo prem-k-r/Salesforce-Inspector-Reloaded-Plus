@@ -106,6 +106,7 @@ export class Combobox extends React.Component {
       isOpen: false,
       highlightedIndex: -1,
       inputValue: initialInput,
+      isFiltering: false,
       dropdownStyle: null
     };
     this.debounceTimeout = null;
@@ -261,7 +262,7 @@ export class Combobox extends React.Component {
   getVisibleOptions() {
     let { options = [], isSearchable } = this.props;
     let val = isSearchable ? this.state.inputValue : this.props.value;
-    if (!isSearchable || !val) return options;
+    if (!isSearchable || !this.state.isFiltering || !val) return options;
    
     let lowerVal = val.toLowerCase();
     return options.filter(o =>
@@ -275,18 +276,18 @@ export class Combobox extends React.Component {
   openDropdown() {
     if (this.props.disabled) return;
     let { onToggle } = this.props;
-    let visibleOptions = this.getVisibleOptions();
     let selected = this.selectedValues();
+    let visibleOptions = this.props.options || [];
    
     let initialIndex = visibleOptions.findIndex(o => selected.includes(o.value));
-    this.setState({ isOpen: true, highlightedIndex: initialIndex >= 0 ? initialIndex : 0 }, () => {
+    this.setState({ isOpen: true, isFiltering: false, highlightedIndex: initialIndex >= 0 ? initialIndex : 0 }, () => {
       if (onToggle) onToggle(true);
     });
   }
  
   closeDropdown() {
     let { onToggle } = this.props;
-    this.setState({ isOpen: false, highlightedIndex: -1, dropdownStyle: null }, () => {
+    this.setState({ isOpen: false, isFiltering: false, highlightedIndex: -1, dropdownStyle: null }, () => {
       if (onToggle) onToggle(false);
     });
   }
@@ -463,7 +464,7 @@ export class Combobox extends React.Component {
           readOnly: !isSearchable,
           onChange: isSearchable ? (e) => {
             let val = e.target.value;
-            this.setState({ inputValue: val });
+            this.setState({ inputValue: val, isFiltering: true });
             if (this.debounceTimeout) clearTimeout(this.debounceTimeout);
             this.debounceTimeout = setTimeout(() => {
               if (onChange) onChange(val);

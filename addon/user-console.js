@@ -3,7 +3,8 @@
 import {sfConn, apiVersion} from "./inspector.js";
 import {PageHeader} from "./components/PageHeader.js";
 import ConfirmModal from "./components/ConfirmModal.js";
-import Toast from "./components/Toast.js";
+import Toast, {hideToast, showToast} from "./components/Toast.js";
+import {Combobox} from "./components/Combobox.js";
 import {UserInfoModel, applyProductionStyling, isProductionOrg, downloadCsvFile} from "./utils.js";
 
 const h = React.createElement;
@@ -1946,17 +1947,28 @@ function Toggle({label, checked, onChange, id}) {
 }
 
 function Select({label, value, options, onChange, id, required, disabled, placeholder}) {
+  const opts = [
+    ...(placeholder !== undefined ? [{value: "", label: placeholder}] : []),
+    ...(value && !options.some(o => o.value === value) ? [{value, label: value}] : []),
+    ...options
+  ];
   return h("div", {className: "slds-form-element"},
     label ? h("label", {className: "slds-form-element__label", htmlFor: id},
       required ? h("abbr", {className: "slds-required", title: "required"}, "*") : null, label) : null,
     h("div", {className: "slds-form-element__control"},
-      h("div", {className: "slds-select_container"},
-        h("select", {className: "slds-select", id, value: value || "", disabled, onChange: e => onChange(e.target.value)},
-          placeholder !== undefined ? h("option", {value: ""}, placeholder) : null,
-          value && !options.some(o => o.value === value) ? h("option", {value}, value) : null,
-          options.map(o => h("option", {key: o.value, value: o.value}, o.label))
-        )
-      )
+      h(Combobox, {
+        id,
+        value: value || "",
+        disabled,
+        placeholder,
+        isSearchable: options.length > 10,
+        options: opts,
+        onChange: val => {
+          if (val === "" || options.some(o => o.value === val)) {
+            onChange(val);
+          }
+        }
+      })
     )
   );
 }
@@ -1985,12 +1997,30 @@ function FieldInput({field, value, onChange, id, placeholder, compact, disabled,
       : field.picklistValues.filter(p => p.active).map(p => ({value: p.value, label: p.label}));
     const preset = v ? null : options.find(o => o.label === placeholder);
     const shown = preset?.value || v;
-    control = h("div", {className: "slds-select_container"},
-      h("select", {className: "slds-select" + (compact ? " uc-cell-input" : ""), id, value: shown, disabled, onFocus: onOpen, "aria-label": label || field.label, onChange: e => onChange(e.target.value)},
-        preset ? null : h("option", {value: ""}, field.loading ? "Loading…" : placeholder ? `Default: ${placeholder}` : "None"),
-        v && !options.some(o => o.value === v) ? h("option", {value: v}, v) : null,
-        options.map(o => h("option", {key: o.value, value: o.value}, o.label))
-      ));
+    const emptyLabel = field.loading ? "Loading…" : placeholder ? `Default: ${placeholder}` : "None";
+    const opts = [
+      ...(preset ? [] : [{value: "", label: emptyLabel}]),
+      ...(v && !options.some(o => o.value === v) ? [{value: v, label: v}] : []),
+      ...options
+    ];
+    control = h(Combobox, {
+      id,
+      value: shown,
+      disabled,
+      ariaLabel: label || field.label,
+      placeholder: emptyLabel,
+      isSearchable: options.length > 10,
+      isLoading: field.loading,
+      fixedDropdown: compact,
+      height: compact ? "24px" : undefined,
+      options: opts,
+      onToggle: open => { if (open && onOpen) { onOpen(); } },
+      onChange: val => {
+        if (val === "" || options.some(o => o.value === val)) {
+          onChange(val);
+        }
+      }
+    });
   } else {
     const type = field?.type === "date" ? "date" : ["int", "double", "currency", "percent"].includes(field?.type) ? "number" : field?.type === "email" ? "email" : "text";
     control = h("input", {
@@ -2676,7 +2706,7 @@ class ResultsTable extends React.Component {
  * Modal that shows progress while a job runs, then the results.
  * job: {title, running, progress: {step, done, total}, log}
  */
-function JobModal({job, sfHost, onClose, filePrefix, actions}) {
+function JobModal({job, sfHost, onClose, filePrefix, actions, notify}) {
   if (!job) {
     return null;
   }
@@ -2695,7 +2725,14 @@ function JobModal({job, sfHost, onClose, filePrefix, actions}) {
     ignoreEsc: job.running,
     onConfirm: job.running ? undefined : onClose,
     confirmLabel: "Close",
-    onCopy: job.running || !job.log?.length ? undefined : () => downloadCsvFile(logToCsv(job.log), `${filePrefix || "user-console"}-results-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.csv`),
+    onCopy: job.running || !job.log?.length ? undefined : () => {
+      try {
+        downloadCsvFile(logToCsv(job.log), `${filePrefix || "user-console"}-results-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.csv`);
+        notify?.("success", "Download started");
+      } catch (err) {
+        notify?.("error", "Download failed", err.message);
+      }
+    },
     copyLabel: h("span", {className: "uc-btn-label", title: "Export CSV"},
       h(Icon, {name: "download", className: "slds-button__icon slds-button__icon_left"}),
       "CSV")
@@ -3588,7 +3625,7 @@ class NewUsersTab extends React.Component {
       this.renderAddColumnModal(),
       this.renderPasteModal(),
       this.renderReview(),
-      h(JobModal, {job, sfHost, filePrefix: tabKey, actions: this.renderJobActions(job), onClose: () => this.setState({job: null})})
+      h(JobModal, {job, sfHost, filePrefix: tabKey, actions: this.renderJobActions(job), notify: this.props.notify, onClose: () => this.setState({job: null})})
     );
   }
 }
@@ -3786,7 +3823,7 @@ class AssignTab extends React.Component {
       ),
       h(ValidationMessages, {validation})
       ) : null,
-      h(JobModal, {job, sfHost, filePrefix: "assign", onClose: () => this.setState({job: null})})
+      h(JobModal, {job, sfHost, filePrefix: "assign", notify: this.props.notify, onClose: () => this.setState({job: null})})
     );
   }
 }
@@ -4045,7 +4082,7 @@ class RemoveTab extends React.Component {
       }),
       this.renderReview(),
       this.renderRestoreConfirm(),
-      h(JobModal, {job, sfHost, filePrefix: "remove", actions: this.renderJobActions(job), onClose: () => this.setState({job: null})})
+      h(JobModal, {job, sfHost, filePrefix: "remove", actions: this.renderJobActions(job), notify: this.props.notify, onClose: () => this.setState({job: null})})
     );
   }
 }
@@ -4294,7 +4331,12 @@ class CompareTab extends React.Component {
     const users = this.orderedUsers();
     const csv = toCsv(["Group", "Item", "API name", ...users.map(u => u.Name + " (" + u.Username + ")")],
       rows.map(r => [r.group, r.label, r.sub || "", ...r.values.map(v => v.text)]));
-    downloadCsvFile(csv, `user-compare-${this.state.view}.csv`);
+    try {
+      downloadCsvFile(csv, `user-compare-${this.state.view}.csv`);
+      this.props.notify?.("success", "Download started");
+    } catch (err) {
+      this.props.notify?.("error", "Download failed", err.message);
+    }
   }
 
   renderMatrix() {
@@ -4523,7 +4565,12 @@ class LookupTab extends React.Component {
   exportCsv(rows) {
     const csv = toCsv(["Name", "Username", "Email", "Profile", "Role", "Active", "Last login", "Has", "Granted by"],
       rows.map(r => [r.user.Name, r.user.Username, r.user.Email, r.user.Profile?.Name, r.user.UserRole?.Name, r.user.IsActive ? "Yes" : "No", r.user.LastLoginDate || "", r.matched.join("; "), r.sources.join("; ")]));
-    downloadCsvFile(csv, "who-has-access.csv");
+    try {
+      downloadCsvFile(csv, "who-has-access.csv");
+      this.props.notify?.("success", "Download started");
+    } catch (err) {
+      this.props.notify?.("error", "Download failed", err.message);
+    }
   }
 
   toggle(ids, checked) {
@@ -4715,9 +4762,7 @@ class App extends React.Component {
   }
 
   notify(variant, title, message) {
-    clearTimeout(this.toastTimer);
-    this.setState({toast: {variant, title, message}});
-    this.toastTimer = setTimeout(() => this.setState({toast: null}), variant === "error" ? 10000 : 6000);
+    showToast(this, variant, title, message, variant === "error" ? 10000 : 4000);
   }
 
   openTab(tab, prefill) {
@@ -4765,9 +4810,18 @@ class App extends React.Component {
         sfLink: "https://" + sfHost,
         sfHost,
         spinnerCount,
+        settingsTab: "user-experience",
         ...this.userInfoModel.getProps()
       }),
-      toast ? h(Toast, {variant: toast.variant, title: toast.title, message: toast.message, onClose: () => this.setState({toast: null})}) : null,
+      toast ? h(Toast, {
+        key: toast.id,
+        variant: toast.variant,
+        title: toast.title,
+        message: toast.message,
+        duration: toast.duration,
+        containerClassName: "sfir-toast-above-modal",
+        onClose: () => hideToast(this)
+      }) : null,
       h("div", {className: "slds-m-top_xx-large uc-page"},
         h("div", {className: "slds-tabs_default uc-tabs"},
           h("ul", {className: "slds-tabs_default__nav", role: "tablist"},
