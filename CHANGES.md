@@ -2,6 +2,7 @@
 
 ## Version 2.1
 
+- `Data Export` Polish UI, add middle-click to close and mouse-wheel horizontal scrolling on query tabs, fix the stray tab-strip scrollbar, refine active/inactive tab colors and rounder corners, and center toggle thumb alignment [PR #1505](https://github.com/tprouvot/Salesforce-Inspector-reloaded/pull/1505) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `User Console` New page to create and clone users with their access, assign or remove access in bulk with undo, compare users down to effective permissions, and find who has a given permission. Open it from the popup (`q`) or from a user in the Users tab [feature #1504](https://github.com/tprouvot/Salesforce-Inspector-reloaded/pull/1504) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Data Export` Fix picklist value autocomplete not suggesting values for `NOT IN` clauses or after `null` in `IN`/`NOT IN` clauses [issue #1488](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1488) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Event Monitor` Add JSON syntax coloring to the payload editor of the Generate Platform Event popup
