@@ -12,7 +12,8 @@
   "minimum_chrome_version": "88",
   "permissions": [
     "cookies",
-    "storage"
+    "storage",
+    "unlimitedStorage"
   ],
   "host_permissions": [
     "https://*.salesforce.com/*",

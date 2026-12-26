@@ -1,15 +1,18 @@
 {
-  "name": "Salesforce Inspector Reloaded",
+  "name": "Salesforce Inspector Reloaded Plus",
   "description": "Productivity tools for Salesforce administrators and developers to inspect data and metadata directly from the Salesforce UI.",
-  "version": "2.1.0",
-  "version_name": "2.1",
+  "version": "2.1.1226",
+  "version_name": "2.1+",
   "icons": {
     "128": "icon128.png"
   },
-  "applications": {
+  "browser_specific_settings": {
     "gecko": {
-      "id": "salesforceinspector@reloaded",
-      "strict_min_version": "60.0"
+      "id": "sir-plus@pi.q",
+      "strict_min_version": "60.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "permissions": [
