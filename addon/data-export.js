@@ -4080,7 +4080,7 @@ class App extends React.Component {
               h("p", {className: "slds-m-bottom_x-small"}, "Press Alt + 1-9 to quickly select the corresponding autocomplete suggestion."),
               h("p", { className: "slds-m-bottom_x-small" }, "Press Ctrl+' to wrap the selected text in single quotes, or remove them if already present."),
               h("p", { className: "slds-m-bottom_x-small" }, "Press Ctrl+Enter or F5 to execute the export."),
-              h("p", {}, "Those shortcuts can be customized in chrome://extensions/shortcuts"),
+              h("p", { className: "slds-m-bottom_x-small" }, "Those shortcuts can be customized in chrome://extensions/shortcuts"),
               h("p", {className: "slds-m-bottom_x-small"}, "In the query search bar, type ? to list queried objects (e.g. ?Account type to search Account queries for \"type\")."),
               h("p", { className: "slds-m-bottom_x-small" }, "Supports the full SOQL language. The columns in the CSV output depend on the returned data. Using subqueries may cause the output to grow rapidly."),
               h("p", { className: "slds-m-bottom_x-small" }, "For large result sets, pick Bulk API 2.0. The query then runs asynchronously on Salesforce and the result is downloaded straight to a CSV file instead of being rendered into the table, which is what usually freezes the tab. The job keeps running if you close or reload this page, and is picked back up when you return. Threads do not apply, since Salesforce parallelises bulk queries server-side.")
