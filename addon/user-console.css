@@ -237,6 +237,11 @@
   max-width: 14rem;
 }
 
+.uc-matrix-cell .slds-dropdown,
+.uc-matrix-cell .slds-listbox__option {
+  text-align: left;
+}
+
 .uc-mono {
   font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
   letter-spacing: 0.05em;

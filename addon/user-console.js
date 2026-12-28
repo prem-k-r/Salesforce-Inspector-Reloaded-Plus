@@ -2045,7 +2045,6 @@ function FieldInput({field, value, onChange, id, placeholder, compact, disabled,
       isSearchable: options.length > 10,
       isLoading: field.loading,
       fixedDropdown: compact,
-      height: compact ? "24px" : undefined,
       options: opts,
       onToggle: open => { if (open && onOpen) { onOpen(); } },
       onChange: val => {
