@@ -2116,10 +2116,19 @@ class Model {
         delete tab.queryTooling;
       }
       if (queryFromUrl) {
-        const newTabName = `${Model.QUERY_TAB_PREFIX} ${this.queryTabs.length + 1}`;
-        this.queryTabs.push({name: newTabName, query: this.initialQuery, queryApiMode: this.queryApiMode, queryAll: this.queryAll, results: null, isManuallyRenamed: false});
-        this.activeTabIndex = this.queryTabs.length - 1;
-        this.saveQueryTabs();
+        const normalizedQuery = (this.initialQuery || "").trim();
+        const existingIndex = this.queryTabs.findIndex(tab =>
+          (tab.query || "").trim() === normalizedQuery && tab.queryApiMode === this.queryApiMode
+        );
+        if (existingIndex !== -1) {
+          this.activeTabIndex = existingIndex;
+          localStorage.setItem(`${this.sfHost}_activeQueryTab`, String(this.activeTabIndex));
+        } else {
+          const newTabName = `${Model.QUERY_TAB_PREFIX} ${this.queryTabs.length + 1}`;
+          this.queryTabs.push({name: newTabName, query: this.initialQuery, queryApiMode: this.queryApiMode, queryAll: this.queryAll, results: null, isManuallyRenamed: false});
+          this.activeTabIndex = this.queryTabs.length - 1;
+          this.saveQueryTabs();
+        }
       } else {
         const storedIndex = parseInt(localStorage.getItem(`${this.sfHost}_activeQueryTab`), 10);
         this.activeTabIndex = Number.isInteger(storedIndex) && storedIndex >= 0 && storedIndex < this.queryTabs.length
