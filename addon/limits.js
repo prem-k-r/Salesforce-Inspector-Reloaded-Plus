@@ -275,9 +275,9 @@ class App extends React.Component {
               : model.searchQuery
                 ? h("p", {className: "slds-text-color_weak slds-text-align_center slds-m-vertical_large"}, "No limits match your search.")
                 : null
-            )
           )
         )
+      )
     );
   }
 }

@@ -134,7 +134,7 @@ function renderCell(rt, cell, td) {
   function popLink(recordInfo, label) {
     let a = document.createElement("a");
     a.href = "about:blank";
-    let isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    let isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
     let modKey = isMac ? "Cmd" : "Ctrl";
     a.title = `Click: Menu\n${modKey} + Click: View in Salesforce\n${modKey} + Shift + Click: Show All Data`;
     // Handle Middle-Click
@@ -169,9 +169,8 @@ function renderCell(rt, cell, td) {
           window.open("https://" + rt.sfHost + "/" + recordId, "_blank");
         }
         return;
-      } 
-      // Ctrl/Cmd + Click -> View in Salesforce
-      else if (isCmdOrCtrl) {
+      } else if (isCmdOrCtrl) {
+        // Ctrl/Cmd + Click -> View in Salesforce
         if (recordId && isRecordId(recordId)) {
           window.open("https://" + rt.sfHost + "/" + recordId, "_blank");
         }

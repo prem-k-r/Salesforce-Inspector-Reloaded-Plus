@@ -1492,7 +1492,7 @@ class FieldRow extends TableRow {
     }
     if (fieldDescribe.type === "boolean") {
       return [
-        {value: "true", label: "true", title: "true"}, 
+        {value: "true", label: "true", title: "true"},
         {value: "false", label: "false", title: "false"}
       ];
     }
@@ -1505,15 +1505,15 @@ class FieldRow extends TableRow {
       let controllerIndex = getControllerValueIndex(controllerRow && controllerRow.fieldDescribe, this.controllerCurrentValue());
       options = options.filter(pv => isValueValidForControllerIndex(pv.validFor, controllerIndex));
     }
-    
+
     // Selected = API (label), Hover = Label (title), Dropdown = Label (secondaryText)
     options = options.map(pv => ({
       value: pv.value,
-      label: pv.value, 
+      label: pv.value,
       title: pv.label,
       secondaryText: pv.label
     }));
-    
+
     if (fieldDescribe.type === "picklist") {
       let currentValueIsBlank = this.dataTypedValue == null || this.dataTypedValue === "";
       if (fieldDescribe.nillable || currentValueIsBlank) {
@@ -2183,10 +2183,10 @@ class ColumnsVisibiltyBox extends React.Component {
   }
   render() {
     let {rowList, label, content} = this.props;
-    let isOpen = !!rowList.availableColumns; 
-    return h("span", {className: `slds-icon_container slds-icon-utility-chevron${isOpen ? 'up' : 'down'} slds-current-color slds-m-left_small`, onClick: this.onAvailableColumnsClick},
+    let isOpen = !!rowList.availableColumns;
+    return h("span", {className: `slds-icon_container slds-icon-utility-chevron${isOpen ? "up" : "down"} slds-current-color slds-m-left_small`, onClick: this.onAvailableColumnsClick},
       h("svg", {className: "slds-icon slds-icon_x-small", "aria-hidden": "true"},
-        h("use", {xlinkHref: `symbols.svg#chevron${isOpen ? 'up' : 'down'}`})
+        h("use", {xlinkHref: `symbols.svg#chevron${isOpen ? "up" : "down"}`})
       ),
       rowList.availableColumns ? h("section", {
         className: "slds-popover slds-dynamic-menu",
@@ -2458,7 +2458,7 @@ class FieldValueCell extends React.Component {
   }
   onRecordIdClick(e) {
     let {row} = this.props;
-    let isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    let isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
     let isCmdOrCtrl = isMac ? e.metaKey : e.ctrlKey;
     let isMiddleClick = e.button === 1;
     // Ctrl/Cmd + Shift + Click -> Open in Show All Data
@@ -2467,7 +2467,7 @@ class FieldValueCell extends React.Component {
       let recordId = row.dataTypedValue;
       let keyPrefix = recordId.substring(0, 3);
       let objectName = null;
-      
+
       if (row.rowList.model.globalDescribe) {
         let matchingSobjects = row.rowList.model.globalDescribe.sobjects.filter(s => s.keyPrefix == keyPrefix);
         if (matchingSobjects.length === 1 && matchingSobjects[0].name !== "Unknown") {
@@ -2482,18 +2482,16 @@ class FieldValueCell extends React.Component {
           args.set("useToolingApi", "1");
         }
         args.set("recordId", recordId);
-        window.open("inspect.html?" + args, '_blank');
+        window.open("inspect.html?" + args, "_blank");
       } else {
-        window.open(row.idLink(), '_blank');
+        window.open(row.idLink(), "_blank");
       }
-    } 
-    // Ctrl/Cmd + Click OR Middle-click -> Open in Salesforce
-    else if (isCmdOrCtrl || isMiddleClick) {
+    } else if (isCmdOrCtrl || isMiddleClick) {
+      // Ctrl/Cmd + Click OR Middle-click -> Open in Salesforce
       e.preventDefault();
-      window.open(row.idLink(), '_blank');
-    } 
-    // Plain Left Click -> Open standard Pop-up Menu
-    else if (e.button === 0) {
+      window.open(row.idLink(), "_blank");
+    } else if (e.button === 0) {
+      // Plain Left Click -> Open standard Pop-up Menu
       e.preventDefault();
       row.toggleRecordIdPop(this);
       row.rowList.model.didUpdate();
@@ -2530,7 +2528,7 @@ class FieldValueCell extends React.Component {
   }
   render() {
     let {row, col} = this.props;
-    let isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    let isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
     let modKey = isMac ? "Cmd" : "Ctrl";
     let tooltipTitle = `Click: Menu\n${modKey} + Click: View in Salesforce\n${modKey} + Shift + Click: Show All Data`;
     if (row.isEditing()) {
@@ -2585,7 +2583,7 @@ class FieldValueCell extends React.Component {
     } else if (row.isId()) {
       return h("td", {className: col.className, onDoubleClick: this.onTryEdit},
         h("div", {className: "pop-menu-container"},
-          h("div", {className: "sfir-inspect-table-text quick-select"}, 
+          h("div", {className: "sfir-inspect-table-text quick-select"},
             h("a", {
               href: row.idLink(), /*used to show visited color*/
               onClick: this.onRecordIdClick,

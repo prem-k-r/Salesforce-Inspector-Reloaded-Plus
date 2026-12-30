@@ -504,7 +504,7 @@ export class QueryToolbar extends React.Component {
                 htmlFor: "sfir-query-source-" + id,
                 onClick: () => setTimeout(() => document.getElementById("query-search-input")?.focus(), 0)
               },
-                h("span", {className: "slds-radio_faux"}, label)
+              h("span", {className: "slds-radio_faux"}, label)
               )
             )
           )

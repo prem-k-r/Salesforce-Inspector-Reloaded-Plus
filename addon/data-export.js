@@ -1,11 +1,11 @@
 /* global React ReactDOM */
-import { sfConn, apiVersion } from "./inspector.js";
-import { getLinkTarget, nullToEmptyString, isOptionEnabled, PromptTemplate, Constants, UserInfoModel, createSpinForMethod, createChangeGuard, copyToClipboard, downloadCsvFile, downloadXlsxFile, StorageHistory, getFieldType, BulkJobStore, BULK_STATE, isBulkJobTerminal, formatDurationMs } from "./utils.js";
+import {sfConn, apiVersion} from "./inspector.js";
+import {getLinkTarget, nullToEmptyString, isOptionEnabled, PromptTemplate, Constants, UserInfoModel, createSpinForMethod, createChangeGuard, copyToClipboard, downloadCsvFile, downloadXlsxFile, StorageHistory, getFieldType, BulkJobStore, BULK_STATE, isBulkJobTerminal, formatDurationMs} from "./utils.js";
 /* global initButton */
-import { Enumerable, DescribeInfo, initScrollTable, s } from "./data-load.js";
-import { PageHeader } from "./components/PageHeader.js";
-import { csvParse } from "./csv-parse.js";
-import Toast, {copyWithToast, downloadWithToast, hideToast, showToast} from "./components/Toast.js";
+import {Enumerable, DescribeInfo, initScrollTable, s} from "./data-load.js";
+import {PageHeader} from "./components/PageHeader.js";
+import {csvParse} from "./csv-parse.js";
+import Toast, {copyWithToast, downloadWithToast, hideToast} from "./components/Toast.js";
 import ConfirmModal from "./components/ConfirmModal.js";
 import {QueryToolbar} from "./components/SldsCombobox.js";
 import {SaveQueryFlow, ToastController} from "./query-save-flow.js";
@@ -32,29 +32,29 @@ const RESTORE_STRING_REGEX = /__STRING_(\d+)__/g;
 const SOQL_SOSL_KEYWORDS = [
   // Core SOQL & SOSL
   "FIND", "RETURNING", "SELECT", "FROM", "WHERE", "WITH", "GROUP\\s+BY", "HAVING",
-  "ORDER\\s+BY", "LIMIT", "OFFSET", "IN", "AND", "OR", "LIKE", "NOT", "ASC", "DESC", 
+  "ORDER\\s+BY", "LIMIT", "OFFSET", "IN", "AND", "OR", "LIKE", "NOT", "ASC", "DESC",
   "NULL", "TRUE", "FALSE", "NULLS\\s+FIRST", "NULLS\\s+LAST",
   // Modifiers & Clauses (Combined to protect field names)
-  "WITH\\s+DATA\\s+CATEGORY", "WITH\\s+DIVISION", "WITH\\s+HIGHLIGHT", 
+  "WITH\\s+DATA\\s+CATEGORY", "WITH\\s+DIVISION", "WITH\\s+HIGHLIGHT",
   "WITH\\s+METADATA", "WITH\\s+NETWORK", "WITH\\s+SNIPPET",
   "WITH\\s+SECURITY_ENFORCED", "WITH\\s+USER_MODE", "WITH\\s+SYSTEM_MODE",
-  "FOR\\s+VIEW", "FOR\\s+REFERENCE", "FOR\\s+UPDATE", 
-  "UPDATE\\s+TRACKING", "UPDATE\\s+VIEWSTAT", 
+  "FOR\\s+VIEW", "FOR\\s+REFERENCE", "FOR\\s+UPDATE",
+  "UPDATE\\s+TRACKING", "UPDATE\\s+VIEWSTAT",
   "USING\\s+SCOPE", "USING\\s+LISTVIEW", "ALL\\s+ROWS",
   // SOSL Search Groups (Combined to protect field names)
   "ALL\\s+FIELDS", "NAME\\s+FIELDS", "EMAIL\\s+FIELDS", "PHONE\\s+FIELDS", "SIDEBAR\\s+FIELDS",
   // Polymorphism (TYPEOF)
   "TYPEOF", "WHEN", "THEN", "ELSE", "END",
   // Functions, Macros, & Aggregates (Protected by parenthesis lookahead)
-  "FIELDS(?=\\s*\\()", "ALL", "STANDARD", "CUSTOM", "FORMAT(?=\\s*\\()", "CUBE(?=\\s*\\()", 
+  "FIELDS(?=\\s*\\()", "ALL", "STANDARD", "CUSTOM", "FORMAT(?=\\s*\\()", "CUBE(?=\\s*\\()",
   "ROLLUP(?=\\s*\\()", "GROUPING(?=\\s*\\()", "EXCLUDES(?=\\s*\\()", "INCLUDES(?=\\s*\\()",
-  "COUNT(?=\\s*\\()", "COUNT_DISTINCT(?=\\s*\\()", "SUM(?=\\s*\\()", "AVG(?=\\s*\\()", 
+  "COUNT(?=\\s*\\()", "COUNT_DISTINCT(?=\\s*\\()", "SUM(?=\\s*\\()", "AVG(?=\\s*\\()",
   "MIN(?=\\s*\\()", "MAX(?=\\s*\\()",
   // Date Functions (Protected by parenthesis lookahead)
-  "CALENDAR_MONTH(?=\\s*\\()", "CALENDAR_QUARTER(?=\\s*\\()", "CALENDAR_YEAR(?=\\s*\\()", 
-  "DAY_IN_MONTH(?=\\s*\\()", "DAY_IN_WEEK(?=\\s*\\()", "DAY_IN_YEAR(?=\\s*\\()", 
-  "DAY_ONLY(?=\\s*\\()", "FISCAL_MONTH(?=\\s*\\()", "FISCAL_QUARTER(?=\\s*\\()", 
-  "FISCAL_YEAR(?=\\s*\\()", "HOUR_IN_DAY(?=\\s*\\()", "WEEK_IN_MONTH(?=\\s*\\()", 
+  "CALENDAR_MONTH(?=\\s*\\()", "CALENDAR_QUARTER(?=\\s*\\()", "CALENDAR_YEAR(?=\\s*\\()",
+  "DAY_IN_MONTH(?=\\s*\\()", "DAY_IN_WEEK(?=\\s*\\()", "DAY_IN_YEAR(?=\\s*\\()",
+  "DAY_ONLY(?=\\s*\\()", "FISCAL_MONTH(?=\\s*\\()", "FISCAL_QUARTER(?=\\s*\\()",
+  "FISCAL_YEAR(?=\\s*\\()", "HOUR_IN_DAY(?=\\s*\\()", "WEEK_IN_MONTH(?=\\s*\\()",
   "WEEK_IN_YEAR(?=\\s*\\()",
   // Date Literals
   "TODAY", "YESTERDAY", "TOMORROW", "LAST_WEEK", "THIS_WEEK", "NEXT_WEEK", "LAST_MONTH",
@@ -75,9 +75,9 @@ const API_MODE = {
   BULK: "Bulk"
 };
 const apiModeOptions = [
-  { value: API_MODE.STANDARD, label: "Standard", title: "Query regular data through the REST API" },
-  { value: API_MODE.TOOLING, label: "Tooling API", title: "With the tooling API you can query more metadata, but you cannot query regular data" },
-  { value: API_MODE.BULK, label: "Bulk API", title: "Run the query asynchronously and download the result as a CSV file. Best for large result sets" }
+  {value: API_MODE.STANDARD, label: "Standard", title: "Query regular data through the REST API"},
+  {value: API_MODE.TOOLING, label: "Tooling API", title: "With the tooling API you can query more metadata, but you cannot query regular data"},
+  {value: API_MODE.BULK, label: "Bulk API", title: "Run the query asynchronously and download the result as a CSV file. Best for large result sets"}
 ];
 
 // Gets API mode for history entries, falling back to useToolingApi for older saves.
@@ -433,7 +433,7 @@ class Model {
   static BULK_POLL_INTERVAL_MS = 10000;
   static BULK_POLL_MAX_FAILURES = 5; // Stop polling after consecutive failures
 
-  constructor({ sfHost, args }) {
+  constructor({sfHost, args}) {
     this.sfHost = sfHost;
     this.customFaviconColor = localStorage.getItem(this.sfHost + "_customFavicon") || "";
     this.orgName = this.sfHost.split(".")[0]?.toUpperCase() || "";
@@ -446,7 +446,7 @@ class Model {
     this.spinFor = createSpinForMethod(this);
 
     this.describeInfo = new DescribeInfo(this.spinFor.bind(this), () => {
-      this.queryAutocompleteHandler({ newDescribe: true });
+      this.queryAutocompleteHandler({newDescribe: true});
       this.didUpdate();
     });
     this.sfLink = "https://" + sfHost;
@@ -456,11 +456,11 @@ class Model {
     this.queryApiMode = API_MODE.STANDARD;
     this.prefHideRelations = localStorage.getItem("hideObjectNameColumnsDataExport") == "true"; // default to false
     this.prefPreventLineWrap = localStorage.getItem("preventLineWrapDataExport") !== "false"; // default to true (matches v1.27 behavior)
-    this.autocompleteResults = { sobjectName: "", title: "\u00A0", results: [] };
+    this.autocompleteResults = {sobjectName: "", title: "\u00A0", results: []};
     this.autocompleteClick = null;
     this.isWorking = false;
     this.isBulkWorking = false; // Separate flag so bulk jobs don't block Standard/Tooling queries in other tabs
-    this.bulkJobStore = new BulkJobStore(`${this.sfHost}_bulkExportJob`, { historyMax: this.bulkJobHistoryMax() });
+    this.bulkJobStore = new BulkJobStore(`${this.sfHost}_bulkExportJob`, {historyMax: this.bulkJobHistoryMax()});
     this.bulkJob = this.bulkJobStore.get();
     this.bulkPollTimer = null;
     this.bulkPollFailures = 0;
@@ -570,7 +570,7 @@ class Model {
   setQueryMethod(data, query, vm) {
     let method;
     let queryParams = "/?q=" + encodeURIComponent(query);
-    const baseParams = { progressHandler: vm.exportProgress };
+    const baseParams = {progressHandler: vm.exportProgress};
     let params = baseParams;
 
     if (data.isTooling) {
@@ -584,7 +584,7 @@ class Model {
       queryParams = "";
       // The "{ ... }" shorthand of the query templates gets an operation name, a full "query accounts { ... }" is sent as is
       const operation = query.trimStart().startsWith("{") ? "query objects " + query : query;
-      params = { ...baseParams, method: "POST", body: { "query": operation } };
+      params = {...baseParams, method: "POST", body: {"query": operation}};
     } else {
       method = "query";
     }
@@ -699,7 +699,7 @@ class Model {
       batchStats = `Batch Performance: ${avg}, ${min}, ${max}`;
       batchCount = `${batches} Batches / `;
     }
-    return { text: `${batchCount}${formatDurationMs(this.totalTime)}`, batchStats };
+    return {text: `${batchCount}${formatDurationMs(this.totalTime)}`, batchStats};
   }
   selectSavedEntry() {
     if (this.selectedSavedEntry != null) {
@@ -729,7 +729,7 @@ class Model {
   }
   // `useToolingApi` is kept for backwards compatibility with older history entries.
   historyEntryFor(query) {
-    return { query, apiMode: this.queryApiMode, useToolingApi: this.isTooling() };
+    return {query, apiMode: this.queryApiMode, useToolingApi: this.isTooling()};
   }
   getQueryToSave() {
     return this.queryName != "" ? this.queryName + ":" + this.queryInput.value.trim() : this.queryInput.value.trim();
@@ -846,7 +846,7 @@ class Model {
       vm.autocompleteProgress.abort();
     }
 
-    vm.autocompleteClick = ({ value, suffix, link }) => {
+    vm.autocompleteClick = ({value, suffix, link}) => {
       if (link) {
         window.open(link, "_blank");
       } else {
@@ -896,7 +896,7 @@ class Model {
       tokenEnd += query.substring(selEnd).match(/^[a-zA-Z0-9_]*/)[0].length;
     }
 
-    function sortRank({ value, title }) {
+    function sortRank({value, title}) {
       let i = 0;
       if (value.toLowerCase() == searchTerm.toLowerCase()) {
         return i;
@@ -935,7 +935,7 @@ class Model {
     // Parse query scope hierarchy (main query and subqueries) ignoring string literals
     let inString = false;
     let stringChar = "";
-    let mainScope = { start: 0, close: query.length, children: [], parent: null };
+    let mainScope = {start: 0, close: query.length, children: [], parent: null};
     let scopeStack = [mainScope];
 
     for (let i = 0; i < query.length; i++) {
@@ -961,7 +961,7 @@ class Model {
         let rest = query.substring(i + 1);
         if (/^\s*select\b/i.test(rest)) {
           let parentScope = scopeStack[scopeStack.length - 1];
-          let newScope = { start: i, close: query.length, children: [], parent: parentScope };
+          let newScope = {start: i, close: query.length, children: [], parent: parentScope};
           parentScope.children.push(newScope);
           scopeStack.push(newScope);
         }
@@ -1005,7 +1005,7 @@ class Model {
       if (scope.parent) {
         let parentObjName = getScopeSobjectName(scope.parent);
         if (parentObjName) {
-          let { sobjectDescribe: parentDescribe } = vm.describeInfo.describeSobject(useToolingApi, parentObjName);
+          let {sobjectDescribe: parentDescribe} = vm.describeInfo.describeSobject(useToolingApi, parentObjName);
           if (parentDescribe && parentDescribe.childRelationships) {
             let rel = parentDescribe.childRelationships.find(r => (r.relationshipName && r.relationshipName.toLowerCase() === relOrObjName.toLowerCase()) || (r.childSObject && r.childSObject.toLowerCase() === relOrObjName.toLowerCase()));
             if (rel && rel.childSObject) {
@@ -1022,7 +1022,7 @@ class Model {
       if (activeScope && activeScope.parent) {
         let parentObjName = getScopeSobjectName(activeScope.parent);
         if (parentObjName) {
-          let { sobjectDescribe: parentDescribe } = vm.describeInfo.describeSobject(useToolingApi, parentObjName);
+          let {sobjectDescribe: parentDescribe} = vm.describeInfo.describeSobject(useToolingApi, parentObjName);
           if (parentDescribe && parentDescribe.childRelationships) {
             vm.autocompleteResults = {
               sobjectName: parentObjName,
@@ -1044,7 +1044,7 @@ class Model {
           }
         }
       }
-      let { globalStatus, globalDescribe } = vm.describeInfo.describeGlobal(useToolingApi);
+      let {globalStatus, globalDescribe} = vm.describeInfo.describeGlobal(useToolingApi);
       if (!globalDescribe) {
         switch (globalStatus) {
           case "loading":
@@ -1058,7 +1058,7 @@ class Model {
             vm.autocompleteResults = {
               sobjectName: "",
               title: "Loading metadata failed.",
-              results: [{ value: "Retry", title: "Retry" }]
+              results: [{value: "Retry", title: "Retry"}]
             };
             vm.autocompleteClick = vm.autocompleteReload.bind(vm);
             return;
@@ -1076,7 +1076,7 @@ class Model {
         title: "Objects suggestions:",
         results: new Enumerable(globalDescribe.sobjects)
           .filter(sobjectDescribe => sobjectDescribe.name.toLowerCase().includes(searchTerm.toLowerCase()) || sobjectDescribe.label.toLowerCase().includes(searchTerm.toLowerCase()))
-          .map(sobjectDescribe => ({ value: sobjectDescribe.name, title: sobjectDescribe.label, suffix: " ", rank: 1, autocompleteType: "object", dataType: "" }))
+          .map(sobjectDescribe => ({value: sobjectDescribe.name, title: sobjectDescribe.label, suffix: " ", rank: 1, autocompleteType: "object", dataType: ""}))
           .toArray()
           .sort(resultsSort)
       };
@@ -1122,7 +1122,7 @@ class Model {
       }
     }
     vm.updateCurrentTabName(sobjectName);
-    let { sobjectStatus, sobjectDescribe } = vm.describeInfo.describeSobject(useToolingApi, sobjectName);
+    let {sobjectStatus, sobjectDescribe} = vm.describeInfo.describeSobject(useToolingApi, sobjectName);
     if (!sobjectDescribe) {
       switch (sobjectStatus) {
         case "loading":
@@ -1136,7 +1136,7 @@ class Model {
           vm.autocompleteResults = {
             sobjectName,
             title: "Loading " + sobjectName + " metadata failed.",
-            results: [{ value: "Retry", title: "Retry" }]
+            results: [{value: "Retry", title: "Retry"}]
           };
           vm.autocompleteClick = vm.autocompleteReload.bind(vm);
           return;
@@ -1217,7 +1217,7 @@ class Model {
           .filter(field => field.relationshipName && field.relationshipName.toLowerCase() == referenceFieldName.toLowerCase())
           .flatMap(field => field.referenceTo)
         ) {
-          let { sobjectStatus, sobjectDescribe } = vm.describeInfo.describeSobject(useToolingApi, referencedSobjectName);
+          let {sobjectStatus, sobjectDescribe} = vm.describeInfo.describeSobject(useToolingApi, referencedSobjectName);
           if (sobjectDescribe) {
             newContextSobjectDescribes.add(sobjectDescribe);
           } else {
@@ -1241,7 +1241,7 @@ class Model {
         vm.autocompleteResults = {
           sobjectName,
           title: "Loading " + sobjectStatuses.get("loadfailed") + " metadata failed.",
-          results: [{ value: "Retry", title: "Retry" }]
+          results: [{value: "Retry", title: "Retry"}]
         };
         vm.autocompleteClick = vm.autocompleteReload.bind(vm);
         return;
@@ -1275,7 +1275,7 @@ class Model {
       let contextValueFields = contextSobjectDescribes
         .flatMap(sobjectDescribe => sobjectDescribe.fields
           .filter(field => field.name.toLowerCase() == fieldName.toLowerCase())
-          .map(field => ({ sobjectDescribe, field }))
+          .map(field => ({sobjectDescribe, field}))
         )
         .toArray();
       if (contextValueFields.length == 0) {
@@ -1307,7 +1307,7 @@ class Model {
         }
         let acQuery = "SELECT " + contextValueField.field.name + " FROM " + contextValueField.sobjectDescribe.name + " WHERE " + whereClause + " GROUP BY " + contextValueField.field.name + " LIMIT 100";
 
-        vm.spinFor(sfConn.rest("/services/data/v" + apiVersion + "/" + queryMethod + "/?q=" + encodeURIComponent(acQuery), { progressHandler: vm.autocompleteProgress })
+        vm.spinFor(sfConn.rest("/services/data/v" + apiVersion + "/" + queryMethod + "/?q=" + encodeURIComponent(acQuery), {progressHandler: vm.autocompleteProgress})
           .catch(err => {
             if (err.name != "AbortError") {
               vm.autocompleteResults = {
@@ -1329,7 +1329,7 @@ class Model {
               results: new Enumerable(data.records)
                 .map(record => record[contextValueField.field.name])
                 .filter(value => value)
-                .map(value => ({ value: "'" + value + "'", title: value, suffix: " ", rank: 1, autocompleteType: "fieldValue" }))
+                .map(value => ({value: "'" + value + "'", title: value, suffix: " ", rank: 1, autocompleteType: "fieldValue"}))
                 .toArray()
                 .sort(resultsSort)
             };
@@ -1341,21 +1341,21 @@ class Model {
         };
         return;
       }
-      let ar = new Enumerable(contextValueFields).flatMap(function* ({ field }) {
+      let ar = new Enumerable(contextValueFields).flatMap(function* ({field}) {
         yield* field.picklistValues.filter(
           pickVal => !inValuesUtilized.includes(pickVal.value.toLowerCase())
         ).map(
-          pickVal => ({ value: "'" + pickVal.value + "'", title: pickVal.label, suffix: " ", rank: 1, autocompleteType: "picklistValue", dataType: "" })
+          pickVal => ({value: "'" + pickVal.value + "'", title: pickVal.label, suffix: " ", rank: 1, autocompleteType: "picklistValue", dataType: ""})
         );
         if (field.type == "boolean") {
-          yield { value: "true", title: "true", suffix: " ", rank: 1 };
-          yield { value: "false", title: "false", suffix: " ", rank: 1 };
+          yield {value: "true", title: "true", suffix: " ", rank: 1};
+          yield {value: "false", title: "false", suffix: " ", rank: 1};
         }
         if (field.type == "date" || field.type == "datetime") {
           let pad = (n, d) => ("000" + n).slice(-d);
           let d = new Date();
           if (field.type == "date") {
-            yield { value: pad(d.getFullYear(), 4) + "-" + pad(d.getMonth() + 1, 2) + "-" + pad(d.getDate(), 2), title: "Today", suffix: " ", rank: 1 };
+            yield {value: pad(d.getFullYear(), 4) + "-" + pad(d.getMonth() + 1, 2) + "-" + pad(d.getDate(), 2), title: "Today", suffix: " ", rank: 1};
           }
           if (field.type == "datetime") {
             yield {
@@ -1369,53 +1369,53 @@ class Model {
             };
           }
           // from https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql_select_dateformats.htm Winter 24
-          yield { value: "YESTERDAY", title: "Starts 12:00:00 the day before and continues for 24 hours.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "TODAY", title: "Starts 12:00:00 of the current day and continues for 24 hours.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "TOMORROW", title: "Starts 12:00:00 after the current day and continues for 24 hours.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_WEEK", title: "Starts 12:00:00 on the first day of the week before the most recent first day of the week and continues for seven full days. First day of the week is determined by your locale.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "THIS_WEEK", title: "Starts 12:00:00 on the most recent first day of the week before the current day and continues for seven full days. First day of the week is determined by your locale.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_WEEK", title: "Starts 12:00:00 on the most recent first day of the week after the current day and continues for seven full days. First day of the week is determined by your locale.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_MONTH", title: "Starts 12:00:00 on the first day of the month before the current day and continues for all the days of that month.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "THIS_MONTH", title: "Starts 12:00:00 on the first day of the month that the current day is in and continues for all the days of that month.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_MONTH", title: "Starts 12:00:00 on the first day of the month after the month that the current day is in and continues for all the days of that month.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_90_DAYS", title: "Starts 12:00:00 of the current day and continues for the last 90 days.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_90_DAYS", title: "Starts 12:00:00 of the current day and continues for the next 90 days.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_N_DAYS:n", title: "For the number n provided, starts 12:00:00 of the current day and continues for the last n days.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_N_DAYS:n", title: "For the number n provided, starts 12:00:00 of the current day and continues for the next n days.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_N_WEEKS:n", title: "For the number n provided, starts 12:00:00 of the first day of the next week and continues for the next n weeks.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "N_DAYS_AGO:n", title: "Starts at 12:00:00 AM on the day n days before the current day and continues for 24 hours. (The range doesn't include today.)", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_N_WEEKS:n", title: "For the number n provided, starts 12:00:00 of the last day of the previous week and continues for the last n weeks.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "N_WEEKS_AGO:n", title: "Starts at 12:00:00 AM on the first day of the month that started n months before the start of the current month and continues for all the days of that month.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_N_MONTHS:n", title: "For the number n provided, starts 12:00:00 of the first day of the next month and continues for the next n months.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_N_MONTHS:n", title: "For the number n provided, starts 12:00:00 of the last day of the previous month and continues for the last n months.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "N_MONTHS_AGO:n", title: "For the number n provided, starts 12:00:00 of the last day of the previous month and continues for the last n months.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "THIS_QUARTER", title: "Starts 12:00:00 of the current quarter and continues to the end of the current quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_QUARTER", title: "Starts 12:00:00 of the previous quarter and continues to the end of that quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_QUARTER", title: "Starts 12:00:00 of the next quarter and continues to the end of that quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_N_QUARTERS:n", title: "Starts 12:00:00 of the next quarter and continues to the end of the nth quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_N_QUARTERS:n", title: "Starts 12:00:00 of the previous quarter and continues to the end of the previous nth quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "N_QUARTERS_AGO:n", title: "Starts at 12:00:00 AM on the first day of the calendar quarter n quarters before the current calendar quarter and continues to the end of that quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "THIS_YEAR", title: "Starts 12:00:00 on January 1 of the current year and continues through the end of December 31 of the current year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_YEAR", title: "Starts 12:00:00 on January 1 of the previous year and continues through the end of December 31 of that year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_YEAR", title: "Starts 12:00:00 on January 1 of the following year and continues through the end of December 31 of that year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_N_YEARS:n", title: "Starts 12:00:00 on January 1 of the following year and continues through the end of December 31 of the nth year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_N_YEARS:n", title: "Starts 12:00:00 on January 1 of the previous year and continues through the end of December 31 of the previous nth year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "N_YEARS_AGO:n", title: "Starts at 12:00:00 AM on January 1 of the calendar year n years before the current calendar year and continues through the end of December 31 of that year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "THIS_FISCAL_QUARTER", title: "Starts 12:00:00 on the first day of the current fiscal quarter and continues through the end of the last day of the fiscal quarter. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_FISCAL_QUARTER", title: "Starts 12:00:00 on the first day of the last fiscal quarter and continues through the end of the last day of that fiscal quarter. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_FISCAL_QUARTER", title: "Starts 12:00:00 on the first day of the next fiscal quarter and continues through the end of the last day of that fiscal quarter. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_N_FISCAL_QUARTERS:n", title: "Starts 12:00:00 on the first day of the next fiscal quarter and continues through the end of the last day of the nth fiscal quarter. The fiscal year is defined in the company profile under Setup atCompany Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_N_FISCAL_QUARTERS:n", title: "Starts 12:00:00 on the first day of the last fiscal quarter and continues through the end of the last day of the previous nth fiscal quarter. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "N_FISCAL_QUARTERS_AGO:n", title: "Starts at 12:00:00 AM on the first day of the fiscal quarter n fiscal quarters before the current fiscal quarter and continues through the end of the last day of that fiscal quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "THIS_FISCAL_YEAR", title: "Starts 12:00:00 on the first day of the current fiscal year and continues through the end of the last day of the fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_FISCAL_YEAR", title: "Starts 12:00:00 on the first day of the last fiscal year and continues through the end of the last day of that fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_FISCAL_YEAR", title: "Starts 12:00:00 on the first day of the next fiscal year and continues through the end of the last day of that fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "NEXT_N_FISCAL_YEARS:n", title: "Starts 12:00:00 on the first day of the next fiscal year and continues through the end of the last day of the nth fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "LAST_N_FISCAL_YEARS:n", title: "Starts 12:00:00 on the first day of the last fiscal year and continues through the end of the last day of the previous nth fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
-          yield { value: "N_FISCAL_YEARS_AGO:n", title: "Starts at 12:00:00 AM on the first day of the fiscal year n fiscal years ago and continues through the end of the last day of that fiscal year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: "" };
+          yield {value: "YESTERDAY", title: "Starts 12:00:00 the day before and continues for 24 hours.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "TODAY", title: "Starts 12:00:00 of the current day and continues for 24 hours.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "TOMORROW", title: "Starts 12:00:00 after the current day and continues for 24 hours.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_WEEK", title: "Starts 12:00:00 on the first day of the week before the most recent first day of the week and continues for seven full days. First day of the week is determined by your locale.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "THIS_WEEK", title: "Starts 12:00:00 on the most recent first day of the week before the current day and continues for seven full days. First day of the week is determined by your locale.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_WEEK", title: "Starts 12:00:00 on the most recent first day of the week after the current day and continues for seven full days. First day of the week is determined by your locale.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_MONTH", title: "Starts 12:00:00 on the first day of the month before the current day and continues for all the days of that month.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "THIS_MONTH", title: "Starts 12:00:00 on the first day of the month that the current day is in and continues for all the days of that month.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_MONTH", title: "Starts 12:00:00 on the first day of the month after the month that the current day is in and continues for all the days of that month.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_90_DAYS", title: "Starts 12:00:00 of the current day and continues for the last 90 days.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_90_DAYS", title: "Starts 12:00:00 of the current day and continues for the next 90 days.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_N_DAYS:n", title: "For the number n provided, starts 12:00:00 of the current day and continues for the last n days.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_N_DAYS:n", title: "For the number n provided, starts 12:00:00 of the current day and continues for the next n days.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_N_WEEKS:n", title: "For the number n provided, starts 12:00:00 of the first day of the next week and continues for the next n weeks.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "N_DAYS_AGO:n", title: "Starts at 12:00:00 AM on the day n days before the current day and continues for 24 hours. (The range doesn't include today.)", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_N_WEEKS:n", title: "For the number n provided, starts 12:00:00 of the last day of the previous week and continues for the last n weeks.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "N_WEEKS_AGO:n", title: "Starts at 12:00:00 AM on the first day of the month that started n months before the start of the current month and continues for all the days of that month.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_N_MONTHS:n", title: "For the number n provided, starts 12:00:00 of the first day of the next month and continues for the next n months.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_N_MONTHS:n", title: "For the number n provided, starts 12:00:00 of the last day of the previous month and continues for the last n months.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "N_MONTHS_AGO:n", title: "For the number n provided, starts 12:00:00 of the last day of the previous month and continues for the last n months.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "THIS_QUARTER", title: "Starts 12:00:00 of the current quarter and continues to the end of the current quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_QUARTER", title: "Starts 12:00:00 of the previous quarter and continues to the end of that quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_QUARTER", title: "Starts 12:00:00 of the next quarter and continues to the end of that quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_N_QUARTERS:n", title: "Starts 12:00:00 of the next quarter and continues to the end of the nth quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_N_QUARTERS:n", title: "Starts 12:00:00 of the previous quarter and continues to the end of the previous nth quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "N_QUARTERS_AGO:n", title: "Starts at 12:00:00 AM on the first day of the calendar quarter n quarters before the current calendar quarter and continues to the end of that quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "THIS_YEAR", title: "Starts 12:00:00 on January 1 of the current year and continues through the end of December 31 of the current year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_YEAR", title: "Starts 12:00:00 on January 1 of the previous year and continues through the end of December 31 of that year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_YEAR", title: "Starts 12:00:00 on January 1 of the following year and continues through the end of December 31 of that year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_N_YEARS:n", title: "Starts 12:00:00 on January 1 of the following year and continues through the end of December 31 of the nth year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_N_YEARS:n", title: "Starts 12:00:00 on January 1 of the previous year and continues through the end of December 31 of the previous nth year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "N_YEARS_AGO:n", title: "Starts at 12:00:00 AM on January 1 of the calendar year n years before the current calendar year and continues through the end of December 31 of that year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "THIS_FISCAL_QUARTER", title: "Starts 12:00:00 on the first day of the current fiscal quarter and continues through the end of the last day of the fiscal quarter. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_FISCAL_QUARTER", title: "Starts 12:00:00 on the first day of the last fiscal quarter and continues through the end of the last day of that fiscal quarter. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_FISCAL_QUARTER", title: "Starts 12:00:00 on the first day of the next fiscal quarter and continues through the end of the last day of that fiscal quarter. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_N_FISCAL_QUARTERS:n", title: "Starts 12:00:00 on the first day of the next fiscal quarter and continues through the end of the last day of the nth fiscal quarter. The fiscal year is defined in the company profile under Setup atCompany Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_N_FISCAL_QUARTERS:n", title: "Starts 12:00:00 on the first day of the last fiscal quarter and continues through the end of the last day of the previous nth fiscal quarter. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "N_FISCAL_QUARTERS_AGO:n", title: "Starts at 12:00:00 AM on the first day of the fiscal quarter n fiscal quarters before the current fiscal quarter and continues through the end of the last day of that fiscal quarter.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "THIS_FISCAL_YEAR", title: "Starts 12:00:00 on the first day of the current fiscal year and continues through the end of the last day of the fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_FISCAL_YEAR", title: "Starts 12:00:00 on the first day of the last fiscal year and continues through the end of the last day of that fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_FISCAL_YEAR", title: "Starts 12:00:00 on the first day of the next fiscal year and continues through the end of the last day of that fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "NEXT_N_FISCAL_YEARS:n", title: "Starts 12:00:00 on the first day of the next fiscal year and continues through the end of the last day of the nth fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "LAST_N_FISCAL_YEARS:n", title: "Starts 12:00:00 on the first day of the last fiscal year and continues through the end of the last day of the previous nth fiscal year. The fiscal year is defined in the company profile under Setup at Company Profile | Fiscal Year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
+          yield {value: "N_FISCAL_YEARS_AGO:n", title: "Starts at 12:00:00 AM on the first day of the fiscal year n fiscal years ago and continues through the end of the last day of that fiscal year.", suffix: " ", rank: 1, autocompleteType: "variable", dataType: ""};
         }
         if (field.nillable && !/\bnull\b/i.test(inValuesUtilized)) {
-          yield { value: "null", title: "null", suffix: " ", rank: 1, autocompleteType: "null", dataType: "" };
+          yield {value: "null", title: "null", suffix: " ", rank: 1, autocompleteType: "null", dataType: ""};
         }
       })
         .filter(res => res.value.toLowerCase().includes(searchTerm.toLowerCase()) || res.title.toLowerCase().includes(searchTerm.toLowerCase()))
@@ -1462,9 +1462,9 @@ class Model {
           .flatMap(sobjectDescribe => sobjectDescribe.fields)
           .filter(field => field.name.toLowerCase().includes(searchTerm.toLowerCase()) || field.label.toLowerCase().includes(searchTerm.toLowerCase()))
           .flatMap(function* (field) {
-            yield { value: field.name, title: field.label, suffix: isAfterFrom ? " " : ", ", rank: 1, autocompleteType: "fieldName", dataType: field.type };
+            yield {value: field.name, title: field.label, suffix: isAfterFrom ? " " : ", ", rank: 1, autocompleteType: "fieldName", dataType: field.type};
             if (field.relationshipName) {
-              yield { value: field.relationshipName + ".", title: field.label, suffix: "", rank: 1, autocompleteType: "relationshipName", dataType: "" };
+              yield {value: field.relationshipName + ".", title: field.label, suffix: "", rank: 1, autocompleteType: "relationshipName", dataType: ""};
             }
           })
           .concat(
@@ -1472,9 +1472,9 @@ class Model {
               .filter(fn => fn.toLowerCase().startsWith(searchTerm.toLowerCase()))
               .map(fn => {
                 if (fn.includes(")")) { //Exception to easily support functions with hardcoded parameter options
-                  return { value: fn, title: fn, suffix: "", rank: 2, autocompleteType: "variable", dataType: "" };
+                  return {value: fn, title: fn, suffix: "", rank: 2, autocompleteType: "variable", dataType: ""};
                 } else {
-                  return { value: fn, title: fn + "()", suffix: "(", rank: 2, autocompleteType: "variable", dataType: "" };
+                  return {value: fn, title: fn + "()", suffix: "(", rank: 2, autocompleteType: "variable", dataType: ""};
                 }
               })
           )
@@ -1541,11 +1541,11 @@ class Model {
     function batchHandler(batch, batchNumber = 0, isFirstPage = true) {
       return batch.catch(err => {
         if (err.name == "AbortError") {
-          return { records: [], done: true, totalSize: -1, aborted: true };
+          return {records: [], done: true, totalSize: -1, aborted: true};
         }
         throw err;
       }).then(data => {
-        let fieldsResponses = { query: "records", queryAll: "records", "tooling/query": "records", search: "searchRecords", graphql: "data" };
+        let fieldsResponses = {query: "records", queryAll: "records", "tooling/query": "records", search: "searchRecords", graphql: "data"};
         let isSoql = fieldsResponses[exportedData.queryMethod] === "records";
         if (exportedData.queryMethod === "graphql") {
           exportedData.sobject = Object.keys(data.data.uiapi.query)[0];
@@ -1557,7 +1557,7 @@ class Model {
               for (const key in record.node) {
                 if (Object.prototype.hasOwnProperty.call(record.node, key)) {
                   transformed[key] = (typeof record.node[key] === "object" && "value" in record.node[key]) ? record.node[key].value : record.node[key];
-                  transformed.attributes = { type: exportedData.sobject };
+                  transformed.attributes = {type: exportedData.sobject};
                 }
               }
             }
@@ -1596,7 +1596,7 @@ class Model {
           total = exportedData.totalSize;
         }
         if (!data.done && isSoql) {
-          let pr = batchHandler(sfConn.rest(data.nextRecordsUrl, { progressHandler: vm.exportProgress }), batchNumber, false);
+          let pr = batchHandler(sfConn.rest(data.nextRecordsUrl, {progressHandler: vm.exportProgress}), batchNumber, false);
           vm.isWorking = true;
           vm.exportStatus = `Exporting... Completed ${recs} of ${total} record${s(total)}.`;
           vm.exportError = null;
@@ -1724,11 +1724,11 @@ class Model {
 
   // ---------------------------------------------------------------------------
   // Bulk API 2.0 export
-  // Creates a query job, polls status, and streams results directly to a CSV 
+  // Creates a query job, polls status, and streams results directly to a CSV
   // to prevent DOM freezing on massive datasets.
   // ---------------------------------------------------------------------------
 
-  // Pins the API version to the job record to prevent 409 errors if the user 
+  // Pins the API version to the job record to prevent 409 errors if the user
   // changes the extension's API version while a job is running.
   bulkEndpoint(suffix = "", version = apiVersion) {
     return `/services/data/v${version}/jobs/query${suffix}`;
@@ -1738,10 +1738,10 @@ class Model {
     return this.bulkEndpoint(`/${job.jobId}${suffix}`, job.apiVersion || apiVersion);
   }
 
-  // Wrapper for bulk REST calls. Disables cache-busting because Bulk API 2.0 
+  // Wrapper for bulk REST calls. Disables cache-busting because Bulk API 2.0
   // strictly rejects undefined query parameters.
   bulkRest(url, options = {}, rawResponse) {
-    return sfConn.rest(url, { ...options, useCache: false }, rawResponse);
+    return sfConn.rest(url, {...options, useCache: false}, rawResponse);
   }
 
   bulkDownloadBatchSize() {
@@ -1895,10 +1895,8 @@ class Model {
             ? `Bulk job complete${this.bulkJob.recordCount != null ? ` - ${this.bulkJob.recordCount} record${s(this.bulkJob.recordCount)}` : ""}`
             : `Bulk job ${res.state.toLowerCase()}`;
         }
-      } else {
-        if (this.isBulk()) {
-          this.exportStatus = `Bulk job ${res.state}...`;
-        }
+      } else if (this.isBulk()) {
+        this.exportStatus = `Bulk job ${res.state}...`;
       }
       this.didUpdate();
     }).catch(error => {
@@ -1924,9 +1922,9 @@ class Model {
     }
     this.spinFor(this.bulkRest(this.bulkJobEndpoint(job), {
       method: "PATCH",
-      body: { state: BULK_STATE.ABORTED }
+      body: {state: BULK_STATE.ABORTED}
     }).then(() => {
-      this.bulkJob = this.bulkJobStore.set({ ...job, state: BULK_STATE.ABORTED, completedAt: new Date().toISOString() });
+      this.bulkJob = this.bulkJobStore.set({...job, state: BULK_STATE.ABORTED, completedAt: new Date().toISOString()});
       this.isBulkWorking = false;
       this.stopBulkPolling();
       this.exportStatus = "Bulk job aborted";
@@ -1949,7 +1947,7 @@ class Model {
         url += `&locator=${encodeURIComponent(locator)}`;
       }
       const xhr = await this.bulkRest(url, {
-        headers: { Accept: "text/csv" },
+        headers: {Accept: "text/csv"},
         responseType: "text"
       }, true);
       if (xhr.status === 404) {
@@ -2100,8 +2098,8 @@ class Model {
     vm.autocompleteResults = {
       sobjectName: "",
       title: "Query Plan Tool:",
-      results: [{ value: "Developer Console Query Plan Tool FAQ", title: "Developer Console Query Plan Tool FAQ", rank: 1, autocompleteType: "fieldName", dataType: "", link: "https://help.salesforce.com/s/articleView?id=000386864&type=1" },
-      { value: "Get Feedback on Query Performance", title: "Get Feedback on Query Performance", suffix: " ", rank: 1, autocompleteType: "fieldName", dataType: "", link: "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/dome_query_explain.htm" },
+      results: [{value: "Developer Console Query Plan Tool FAQ", title: "Developer Console Query Plan Tool FAQ", rank: 1, autocompleteType: "fieldName", dataType: "", link: "https://help.salesforce.com/s/articleView?id=000386864&type=1"},
+        {value: "Get Feedback on Query Performance", title: "Get Feedback on Query Performance", suffix: " ", rank: 1, autocompleteType: "fieldName", dataType: "", link: "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/dome_query_explain.htm"},
       ]
     };
   }
@@ -2119,7 +2117,7 @@ class Model {
       }
       if (queryFromUrl) {
         const newTabName = `${Model.QUERY_TAB_PREFIX} ${this.queryTabs.length + 1}`;
-        this.queryTabs.push({ name: newTabName, query: this.initialQuery, queryApiMode: this.queryApiMode, queryAll: this.queryAll, results: null, isManuallyRenamed: false });
+        this.queryTabs.push({name: newTabName, query: this.initialQuery, queryApiMode: this.queryApiMode, queryAll: this.queryAll, results: null, isManuallyRenamed: false});
         this.activeTabIndex = this.queryTabs.length - 1;
         this.saveQueryTabs();
       } else {
@@ -2135,7 +2133,7 @@ class Model {
         }
       }
     } else {
-      this.queryTabs = [{ name: `${Model.QUERY_TAB_PREFIX} 1`, query: this.initialQuery, queryApiMode: this.queryApiMode, queryAll: this.queryAll, results: null, isManuallyRenamed: false }];
+      this.queryTabs = [{name: `${Model.QUERY_TAB_PREFIX} 1`, query: this.initialQuery, queryApiMode: this.queryApiMode, queryAll: this.queryAll, results: null, isManuallyRenamed: false}];
       this.activeTabIndex = 0;
     }
   }
@@ -2155,7 +2153,7 @@ class Model {
 
   addQueryTab(previousTab = this.queryTabs[this.activeTabIndex]) {
     const newTabName = `${Model.QUERY_TAB_PREFIX} ${this.getNextQueryTabIndex()}`;
-    this.queryTabs.push({ name: newTabName, query: "", queryApiMode: API_MODE.STANDARD, queryAll: false, results: null, isManuallyRenamed: false });
+    this.queryTabs.push({name: newTabName, query: "", queryApiMode: API_MODE.STANDARD, queryAll: false, results: null, isManuallyRenamed: false});
     this.setActiveTab(this.queryTabs.length - 1, previousTab);
     this.saveQueryTabs();
   }
@@ -2807,31 +2805,31 @@ class App extends React.Component {
     hideToast(this);
   }
   onQueryAllChange(e) {
-    let { model } = this.props;
+    let {model} = this.props;
     model.queryAll = e.target.checked;
     model.updateCurrentTabProperty("queryAll", model.queryAll);
     model.didUpdate();
   }
   onQueryApiModeChange(e) {
-    let { model } = this.props;
+    let {model} = this.props;
     model.setQueryApiMode(e.target.value);
     model.queryAutocompleteHandler();
-    this.setState({ bulkPanelOpen: null });
+    this.setState({bulkPanelOpen: null});
     model.didUpdate();
   }
   onAbortBulkJob() {
-    let { model } = this.props;
+    let {model} = this.props;
     model.abortBulkJob();
     model.didUpdate();
   }
   onDownloadBulkResults(e, jobId) {
     e.preventDefault();
-    let { model } = this.props;
+    let {model} = this.props;
     model.downloadBulkResults(jobId);
     model.didUpdate();
   }
   onDismissBulkJob() {
-    let { model } = this.props;
+    let {model} = this.props;
     if (model.bulkJob && !isBulkJobTerminal(model.bulkJob.state)) {
       this.setState({bulkPanelOpen: false});
       return;
@@ -2841,56 +2839,56 @@ class App extends React.Component {
     model.didUpdate();
   }
   onRefreshBulkStatus() {
-    let { model } = this.props;
+    let {model} = this.props;
     model.refreshBulkStatus();
     model.didUpdate();
   }
   onToggleBulkHistory() {
-    this.setState({ showBulkHistory: !this.state.showBulkHistory });
+    this.setState({showBulkHistory: !this.state.showBulkHistory});
   }
   onToggleBulkPanel() {
-    let { model } = this.props;
+    let {model} = this.props;
     const open = this.state.bulkPanelOpen === null
       ? Boolean(model.bulkJob && model.isBulk())
       : this.state.bulkPanelOpen;
-    this.setState({ bulkPanelOpen: !open });
+    this.setState({bulkPanelOpen: !open});
   }
   onPrefHideRelationsChange() {
-    let { model } = this.props;
+    let {model} = this.props;
     model.prefHideRelations = !model.prefHideRelations;
     model.updatedExportedData();
     model.didUpdate();
   }
   onToggleHelp(e) {
     e.preventDefault();
-    let { model } = this.props;
+    let {model} = this.props;
     model.toggleHelp();
     model.didUpdate();
   }
   onToggleAI(e) {
     e.preventDefault();
-    let { model } = this.props;
+    let {model} = this.props;
     model.toggleAI();
     model.didUpdate();
   }
   onToggleExpand(e) {
     e.preventDefault();
-    let { model } = this.props;
+    let {model} = this.props;
     model.toggleExpand();
     model.didUpdate();
   }
   onExport() {
-    let { model } = this.props;
+    let {model} = this.props;
     model.doExport();
     model.didUpdate();
   }
   onGenerateSoql() {
-    let { model } = this.props;
+    let {model} = this.props;
     model.generateSoql();
     model.didUpdate();
   }
   onCopyQuery() {
-    let { model } = this.props;
+    let {model} = this.props;
     let url = new URL(window.location.href);
     let searchParams = url.searchParams;
     searchParams.set("query", model.queryInput.value);
@@ -2899,50 +2897,50 @@ class App extends React.Component {
     model.didUpdate();
   }
   onQueryPlan() {
-    let { model } = this.props;
+    let {model} = this.props;
     model.doQueryPlan();
     model.didUpdate();
   }
   onCopyAsExcel() {
-    let { model } = this.props;
+    let {model} = this.props;
     copyWithToast(this, () => model.copyAsExcel());
     model.didUpdate();
   }
   onCopyAsCsv() {
-    let { model } = this.props;
+    let {model} = this.props;
     copyWithToast(this, () => model.copyAsCsv());
     model.didUpdate();
   }
   onDownloadAsCsv() {
-    let { model } = this.props;
+    let {model} = this.props;
     downloadWithToast(this, () => model.downloadAsCsv());
     model.didUpdate();
   }
   onDownloadAsXlsx() {
-    let { model } = this.props;
+    let {model} = this.props;
     downloadWithToast(this, () => model.downloadAsXlsx());
     model.didUpdate();
   }
   onCopyAsJson() {
-    let { model } = this.props;
+    let {model} = this.props;
     copyWithToast(this, () => model.copyAsJson());
     model.didUpdate();
   }
   onCopyAsMarkdown() {
-    let { model } = this.props;
+    let {model} = this.props;
     copyWithToast(this, () => model.copyAsMarkdown());
     model.didUpdate();
   }
   onDeleteRecords(e) {
-    let { model } = this.props;
+    let {model} = this.props;
     model.deleteRecords(e);
     model.didUpdate();
   }
   onResultsFilterInput(e) {
-    let { model } = this.props;
+    let {model} = this.props;
     model.setResultsFilter(e.target.value);
     if (e.target.value.length == 0) {
-      this.setState({ isDropdownOpen: false });
+      this.setState({isDropdownOpen: false});
     }
     model.didUpdate();
   }
@@ -2971,24 +2969,24 @@ class App extends React.Component {
     }
   }
   onStopExport() {
-    let { model } = this.props;
+    let {model} = this.props;
     model.stopExport();
     model.didUpdate();
   }
   onAddTab(e) {
     e.preventDefault();
-    let { model } = this.props;
+    let {model} = this.props;
     model.addQueryTab();
   }
   onRemoveTab(e, index) {
     e.preventDefault();
     e.stopPropagation();
-    let { model } = this.props;
+    let {model} = this.props;
     model.removeQueryTab(index);
   }
 
   onRemoveOtherTabs() {
-    let { model } = this.props;
+    let {model} = this.props;
     if (this.state.contextMenu) {
       model.removeOtherQueryTabs(this.state.contextMenu.index);
     }
@@ -2996,7 +2994,7 @@ class App extends React.Component {
   }
 
   onRemoveRightTabs() {
-    let { model } = this.props;
+    let {model} = this.props;
     if (this.state.contextMenu) {
       model.removeRightQueryTabs(this.state.contextMenu.index);
     }
@@ -3004,19 +3002,19 @@ class App extends React.Component {
   }
 
   onRemoveAllTabs() {
-    let { model } = this.props;
+    let {model} = this.props;
     model.removeAllQueryTabs();
     this.onCloseContextMenu();
   }
 
   onTabClick(e, index) {
     e.preventDefault();
-    let { model } = this.props;
+    let {model} = this.props;
     model.setActiveTab(index);
   }
 
   onQueryInput(e) {
-    let { model } = this.props;
+    let {model} = this.props;
     let query = e.target.value;
     model.showAutocomplete = true;
     model.updateCurrentTabQuery(query);
@@ -3064,7 +3062,7 @@ class App extends React.Component {
 
   onTabNameEdit(e, index) {
     e.stopPropagation();
-    let { model } = this.props;
+    let {model} = this.props;
     this.setState({
       editingTabIndex: index,
       editingTabName: model.queryTabs[index].name
@@ -3074,7 +3072,7 @@ class App extends React.Component {
   onTabNameSubmit(e, index) {
     e.preventDefault();
     e.stopPropagation();
-    let { model } = this.props;
+    let {model} = this.props;
     if (this.state.editingTabName.trim()) {
       model.updateTabName(index, this.state.editingTabName);
     }
@@ -3087,7 +3085,7 @@ class App extends React.Component {
   onTabDragStart(e, index) {
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/html", e.target);
-    this.setState({ draggedTabIndex: index, dropTargetIndex: -1 });
+    this.setState({draggedTabIndex: index, dropTargetIndex: -1});
   }
 
   onTabDragOver(e, index) {
@@ -3095,30 +3093,30 @@ class App extends React.Component {
     e.dataTransfer.dropEffect = "move";
     // Update drop target index if different from current
     if (this.state.dropTargetIndex !== index && this.state.draggedTabIndex !== index) {
-      this.setState({ dropTargetIndex: index });
+      this.setState({dropTargetIndex: index});
     }
   }
 
   onTabDragLeave(e) {
     // Only clear if we're leaving the tabs container entirely
     if (!e.currentTarget.contains(e.relatedTarget)) {
-      this.setState({ dropTargetIndex: -1 });
+      this.setState({dropTargetIndex: -1});
     }
   }
 
   onTabDrop(e, index) {
     e.preventDefault();
-    let { model } = this.props;
+    let {model} = this.props;
     const fromIndex = this.state.draggedTabIndex;
     if (fromIndex !== -1 && fromIndex !== index) {
       model.reorderTabs(fromIndex, index);
     }
-    this.setState({ draggedTabIndex: -1, dropTargetIndex: -1 });
+    this.setState({draggedTabIndex: -1, dropTargetIndex: -1});
   }
 
   onTabDragEnd() {
     // Reset drag state when drag operation ends
-    this.setState({ draggedTabIndex: -1, dropTargetIndex: -1 });
+    this.setState({draggedTabIndex: -1, dropTargetIndex: -1});
   }
 
   onTabContextMenu(e, index) {
@@ -3155,7 +3153,7 @@ class App extends React.Component {
   }
 
   onCloseContextMenu() {
-    this.setState({ contextMenu: null });
+    this.setState({contextMenu: null});
   }
 
   querySources() {
@@ -3237,7 +3235,7 @@ class App extends React.Component {
   }
 
   componentDidMount() {
-    let { model } = this.props;
+    let {model} = this.props;
     let queryInput = this.refs.query;
     model.setQueryInput(queryInput);
     model.soqlPrompt = this.refs.prompt;
@@ -3253,7 +3251,7 @@ class App extends React.Component {
       this.refs.queryHighlight.scrollTop = queryInput.scrollTop;
       this.refs.queryHighlight.scrollLeft = queryInput.scrollLeft;
     });
-    // Reverse sync: If the browser's native Ctrl+F forces the background highlight layer to scroll, 
+    // Reverse sync: If the browser's native Ctrl+F forces the background highlight layer to scroll,
     // sync that position back to the native textarea so they do not visually detach.
     this.refs.queryHighlight.addEventListener("scroll", () => {
       queryInput.scrollTop = this.refs.queryHighlight.scrollTop;
@@ -3288,7 +3286,7 @@ class App extends React.Component {
         // Always execute instantly on explicit user request (Ctrl+Space)
         if (this.autocompleteTimeout) clearTimeout(this.autocompleteTimeout);
         model.showAutocomplete = true;
-        model.queryAutocompleteHandler({ ctrlSpace: true });
+        model.queryAutocompleteHandler({ctrlSpace: true});
         model.didUpdate();
       } else if (e.altKey && e.key >= "1" && e.key <= "9") {
         let index = parseInt(e.key, 10) - 1;
@@ -3304,9 +3302,9 @@ class App extends React.Component {
         let selectedText = queryInput.value.substring(start, end);
         if (selectedText.length >= 2 && selectedText.startsWith("'") && selectedText.endsWith("'")) {
           let unquotedText = selectedText.slice(1, -1);
-          queryInput.setRangeText(unquotedText, start, end, 'select');
+          queryInput.setRangeText(unquotedText, start, end, "select");
         } else {
-          queryInput.setRangeText(`'${selectedText}'`, start, end, 'select');
+          queryInput.setRangeText(`'${selectedText}'`, start, end, "select");
           if (start === end) {
             queryInput.selectionStart = start + 1;
             queryInput.selectionEnd = start + 1;
@@ -3335,16 +3333,16 @@ class App extends React.Component {
 
     function isSoqlLiteral(item) {
       return (
-        /^'.*'$/.test(item) || // Single-quoted string literal
-        /^(true|false|null)$/i.test(item) || // Boolean/null
-        DISCRETE_DATE_LITERAL_RE.test(item) || // Discrete Date literal
-        DATE_LITERAL_RE.test(item) || // ISO date/datetime
-        /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(item) // STRICT Numeric literal (no commas, no leading zeros)
+        /^'.*'$/.test(item) // Single-quoted string literal
+        || /^(true|false|null)$/i.test(item) // Boolean/null
+        || DISCRETE_DATE_LITERAL_RE.test(item) // Discrete Date literal
+        || DATE_LITERAL_RE.test(item) // ISO date/datetime
+        || /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(item) // STRICT Numeric literal (no commas, no leading zeros)
       );
     }
 
     function toSoqlStringLiteral(item) {
-      return `'${item.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+      return `'${item.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
     }
 
     function toSoqlLiteral(item) {
@@ -3365,14 +3363,14 @@ class App extends React.Component {
       const tokenRegex = /\(|\)|\bFROM\s+(?!WHERE\b)([A-Za-z_]\w*)/gi;
       let m;
       while ((m = tokenRegex.exec(text)) !== null) {
-        tokens.push({ index: m.index, text: m[0], sobject: m[1] || null });
+        tokens.push({index: m.index, text: m[0], sobject: m[1] || null});
       }
-      const stack = [{ sobject: null }];
+      const stack = [{sobject: null}];
       for (const tok of tokens) {
         if (tok.text === "(") {
           const isSubquery = /^\s*SELECT\b/i.test(text.slice(tok.index + 1));
           const top = stack[stack.length - 1];
-          stack.push(isSubquery ? { sobject: null } : { sobject: top.sobject, inherited: true });
+          stack.push(isSubquery ? {sobject: null} : {sobject: top.sobject, inherited: true});
         } else if (tok.text === ")") {
           if (stack.length > 1) stack.pop();
         } else {
@@ -3390,12 +3388,12 @@ class App extends React.Component {
       if (queryInput.value.substring(end, end + 1).match(/['"]/)) end++;
       const textAfterCursor = queryInput.value.substring(end);
       const hasClosingParen = /^[^(]*\)/.test(textAfterCursor);
-      return { start, end, hasClosingParen };
+      return {start, end, hasClosingParen};
     }
 
     function insertFormattedList(formattedList, start, end, hasClosingParen) {
       if (!hasClosingParen) {
-        formattedList += ')';
+        formattedList += ")";
       }
       queryInput.setRangeText(formattedList, start, end, "end");
       model.updateCurrentTabQuery(queryInput.value);
@@ -3423,14 +3421,14 @@ class App extends React.Component {
 
       let rawItems = pasteData
         .split(/[\r\n\t]+/)
-        .map(item => item.trim().replace(/^['"]|['"]$/g, ''))
+        .map(item => item.trim().replace(/^['"]|['"]$/g, ""))
         .filter(item => item.length > 0);
       rawItems = [...new Set(rawItems)]; // De-duplicate
 
       if (rawItems.length === 0) return;
 
       e.preventDefault();
-      const { start, end, hasClosingParen } = capturePasteTarget();
+      const {start, end, hasClosingParen} = capturePasteTarget();
       const originalValue = queryInput.value;
 
       // Instantly format Multi-Select Picklists
@@ -3495,7 +3493,7 @@ class App extends React.Component {
     addEventListener("message", e => {
       if (e.data.command === "open-export-autocomplete") {
         model.showAutocomplete = true;
-        model.queryAutocompleteHandler({ ctrlSpace: true });
+        model.queryAutocompleteHandler({ctrlSpace: true});
         model.didUpdate();
       } else if (e.data.command === "open-export-execute") {
         model.doExport();
@@ -3525,7 +3523,7 @@ class App extends React.Component {
     if (!window.webkitURL) {
       // Firefox
       // Firefox does not fire a resize event. The next best thing is to listen to when the browser changes the style.height attribute.
-      new MutationObserver(recalculateHeight).observe(queryInput, { attributes: true });
+      new MutationObserver(recalculateHeight).observe(queryInput, {attributes: true});
     } else {
       // Chrome
       // Chrome does not fire a resize event and does not allow us to get notified when the browser changes the style.height attribute.
@@ -3542,7 +3540,7 @@ class App extends React.Component {
     resize();
   }
   componentWillUnmount() {
-    let { model } = this.props;
+    let {model} = this.props;
     document.removeEventListener("mousedown", this.handleDocumentMouseDown);
     if (this.autocompleteResultsCont) {
       this.autocompleteResultsCont.removeEventListener("wheel", this.onAutocompleteWheel);
@@ -3651,33 +3649,33 @@ class App extends React.Component {
         : "Hide this panel. The job keeps running and stays tracked"
     }, "Dismiss");
 
-    const titleBar = h("div", { className: "slds-grid slds-grid_vertical-align-center" },
-      h("span", { className: "slds-text-title slds-m-right_x-small" }, "Bulk API 2.0 export"),
-      h("span", { className: `slds-badge slds-theme_${theme}` }, job.state),
-      job.object ? h("span", { className: "slds-text-body_small slds-text-color_weak slds-m-left_x-small" }, job.object) : null
+    const titleBar = h("div", {className: "slds-grid slds-grid_vertical-align-center"},
+      h("span", {className: "slds-text-title slds-m-right_x-small"}, "Bulk API 2.0 export"),
+      h("span", {className: `slds-badge slds-theme_${theme}`}, job.state),
+      job.object ? h("span", {className: "slds-text-body_small slds-text-color_weak slds-m-left_x-small"}, job.object) : null
     );
 
     if (!open) {
-      return h("div", { className: "slds-box slds-box_x-small slds-m-horizontal_medium slds-m-top_small slds-m-bottom_small slds-theme_default" },
-        h("div", { className: "slds-grid slds-grid_align-spread slds-grid_vertical-align-center" },
+      return h("div", {className: "slds-box slds-box_x-small slds-m-horizontal_medium slds-m-top_small slds-m-bottom_small slds-theme_default"},
+        h("div", {className: "slds-grid slds-grid_align-spread slds-grid_vertical-align-center"},
           titleBar,
-          h("div", { className: "slds-button-group" },
-            h("button", { key: "toggle", type: "button", className: "slds-button slds-button_neutral", onClick: this.onToggleBulkPanel, title: "Show the full job status" }, "Show details"),
+          h("div", {className: "slds-button-group"},
+            h("button", {key: "toggle", type: "button", className: "slds-button slds-button_neutral", onClick: this.onToggleBulkPanel, title: "Show the full job status"}, "Show details"),
             dismissButton
           )
         )
       );
     }
 
-    const field = (label, value) => h("div", { key: label, className: "slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-p-right_small slds-p-bottom_xx-small" },
-      h("dt", { className: "slds-text-title slds-truncate" }, label),
-      h("dd", { className: "slds-text-body_small slds-truncate", title: String(value) }, value)
+    const field = (label, value) => h("div", {key: label, className: "slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-p-right_small slds-p-bottom_xx-small"},
+      h("dt", {className: "slds-text-title slds-truncate"}, label),
+      h("dd", {className: "slds-text-body_small slds-truncate", title: String(value)}, value)
     );
 
-    return h("div", { className: "slds-box slds-box_x-small slds-m-horizontal_medium slds-m-top_small slds-m-bottom_small slds-theme_default" },
-      h("div", { className: "slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_x-small" },
+    return h("div", {className: "slds-box slds-box_x-small slds-m-horizontal_medium slds-m-top_small slds-m-bottom_small slds-theme_default"},
+      h("div", {className: "slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_x-small"},
         titleBar,
-        h("div", { className: "slds-button-group" },
+        h("div", {className: "slds-button-group"},
           h("button", {
             key: "download",
             type: "button",
@@ -3712,38 +3710,38 @@ class App extends React.Component {
           dismissButton
         )
       ),
-      h("dl", { className: "slds-grid slds-wrap" },
+      h("dl", {className: "slds-grid slds-wrap"},
         field("Job ID", job.jobId),
         field("Submitted", new Date(job.submittedAt).toLocaleString()),
         field("Elapsed", model.bulkElapsed()),
         field("Processing", job.totalProcessingTime != null ? formatDurationMs(job.totalProcessingTime) : "-"),
         field("Records", job.recordCount != null ? job.recordCount.toLocaleString() : "-")
       ),
-      job.query ? h("p", { className: "slds-text-body_small slds-text-color_weak slds-truncate slds-m-top_xx-small", title: job.query }, job.query) : null,
-      job.errorMessage ? h("div", { className: "slds-text-color_error slds-text-body_small slds-m-top_x-small" }, job.errorMessage) : null,
-      model.bulkMessage ? h("div", { className: "slds-text-color_weak slds-text-body_small slds-m-top_x-small" }, model.bulkMessage) : null,
-      model.bulkPreview ? h("div", { className: "slds-m-top_small" },
-        h("p", { className: "slds-text-title slds-m-bottom_xx-small" }, `Preview - first ${model.bulkPreview.rows.length} row${s(model.bulkPreview.rows.length)} of the downloaded file`),
-        h("div", { style: { overflowX: "auto" } },
-          h("table", { className: "slds-table slds-table_bordered slds-table_fixed-layout slds-table_col-bordered bulk-preview-table" },
+      job.query ? h("p", {className: "slds-text-body_small slds-text-color_weak slds-truncate slds-m-top_xx-small", title: job.query}, job.query) : null,
+      job.errorMessage ? h("div", {className: "slds-text-color_error slds-text-body_small slds-m-top_x-small"}, job.errorMessage) : null,
+      model.bulkMessage ? h("div", {className: "slds-text-color_weak slds-text-body_small slds-m-top_x-small"}, model.bulkMessage) : null,
+      model.bulkPreview ? h("div", {className: "slds-m-top_small"},
+        h("p", {className: "slds-text-title slds-m-bottom_xx-small"}, `Preview - first ${model.bulkPreview.rows.length} row${s(model.bulkPreview.rows.length)} of the downloaded file`),
+        h("div", {style: {overflowX: "auto"}},
+          h("table", {className: "slds-table slds-table_bordered slds-table_fixed-layout slds-table_col-bordered bulk-preview-table"},
             h("thead", {},
-              h("tr", { className: "slds-line-height_reset" },
-                model.bulkPreview.header.map((col, i) => h("th", { key: i, scope: "col" },
-                  h("div", { className: "slds-truncate" }, col)
+              h("tr", {className: "slds-line-height_reset"},
+                model.bulkPreview.header.map((col, i) => h("th", {key: i, scope: "col"},
+                  h("div", {className: "slds-truncate"}, col)
                 ))
               )
             ),
             h("tbody", {},
-              model.bulkPreview.rows.map((row, i) => h("tr", { key: i, className: "slds-hint-parent" },
-                row.map((cell, j) => h("td", { key: j },
-                  h("div", { className: "slds-truncate" }, cell)
+              model.bulkPreview.rows.map((row, i) => h("tr", {key: i, className: "slds-hint-parent"},
+                row.map((cell, j) => h("td", {key: j},
+                  h("div", {className: "slds-truncate"}, cell)
                 ))
               ))
             )
           )
         )
       ) : null,
-      h("div", { className: "slds-m-top_x-small" },
+      h("div", {className: "slds-m-top_x-small"},
         h("button", {
           type: "button",
           className: "slds-button slds-button_neutral slds-button_stretch-none",
@@ -3762,7 +3760,7 @@ class App extends React.Component {
   }
 
   render() {
-    let { model } = this.props;
+    let {model} = this.props;
     const perf = model.perfStatus();
     const isQueryEmpty = !model.queryInput?.value.trim();
     const isAutocompleteError = model.autocompleteResults.results.some(r => r.value === "Retry");
@@ -3788,15 +3786,15 @@ class App extends React.Component {
         key: "agentforce-btn",
         className: "slds-builder-header__utilities-item slds-p-top_x-small slds-p-horizontal_x-small sfir-border-none"
       },
-        h("button", {
-          className: "slds-button slds-button_icon slds-button_icon-border-filled",
-          title: "Agentforce",
-          onClick: this.onToggleAI
-        },
-          h("svg", { className: "slds-button__icon", "aria-hidden": "true" },
-            h("use", { xlinkHref: "symbols.svg#einstein" })
-          )
-        )
+      h("button", {
+        className: "slds-button slds-button_icon slds-button_icon-border-filled",
+        title: "Agentforce",
+        onClick: this.onToggleAI
+      },
+      h("svg", {className: "slds-button__icon", "aria-hidden": "true"},
+        h("use", {xlinkHref: "symbols.svg#einstein"})
+      )
+      )
       ),
       // Bulk panel toggle button
       h("div", {
@@ -3821,15 +3819,15 @@ class App extends React.Component {
         key: "help-btn",
         className: "slds-builder-header__utilities-item slds-p-top_x-small slds-p-horizontal_x-small sfir-border-none"
       },
-        h("button", {
-          className: "slds-button slds-button_icon slds-button_icon-border-filled",
-          title: "Export Help",
-          onClick: this.onToggleHelp
-        },
-          h("svg", { className: "slds-button__icon", "aria-hidden": "true" },
-            h("use", { xlinkHref: "symbols.svg#help" })
-          )
-        )
+      h("button", {
+        className: "slds-button slds-button_icon slds-button_icon-border-filled",
+        title: "Export Help",
+        onClick: this.onToggleHelp
+      },
+      h("svg", {className: "slds-button__icon", "aria-hidden": "true"},
+        h("use", {xlinkHref: "symbols.svg#help"})
+      )
+      )
       )
     ].filter(Boolean); // Remove null items
 
@@ -3873,9 +3871,9 @@ class App extends React.Component {
       }),
       this.saveFlow.render(),
 
-      h("div", { className: "slds-m-top_xx-large sfir-page-container" },
-        h("div", { className: "slds-card slds-m-top_medium slds-m-horizontal_medium slds-m-bottom_small" },
-          h("div", { className: "slds-card__body slds-card__body_inner" },
+      h("div", {className: "slds-m-top_xx-large sfir-page-container"},
+        h("div", {className: "slds-card slds-m-top_medium slds-m-horizontal_medium slds-m-bottom_small"},
+          h("div", {className: "slds-card__body slds-card__body_inner"},
             h("div", {},
             ),
             h("div", {className: "query-controls"},
@@ -3909,70 +3907,70 @@ class App extends React.Component {
               ref: this.setQueryTabsRef,
               onDragLeave: this.onTabDragLeave
             },
-              model.queryTabs.map((tab, index) =>
-                h("div", {
-                  key: index,
-                  className: `query-tab ${index === model.activeTabIndex ? "active" : ""} ${this.state.draggedTabIndex === index ? "dragging" : ""} ${this.state.dropTargetIndex === index ? "drop-target" : ""}`,
-                  onClick: e => this.onTabClick(e, index),
-                  onMouseDown: e => {
-                    if (e.button === 1) {
-                      e.preventDefault();
-                      this.onRemoveTab(e, index);
+            model.queryTabs.map((tab, index) =>
+              h("div", {
+                key: index,
+                className: `query-tab ${index === model.activeTabIndex ? "active" : ""} ${this.state.draggedTabIndex === index ? "dragging" : ""} ${this.state.dropTargetIndex === index ? "drop-target" : ""}`,
+                onClick: e => this.onTabClick(e, index),
+                onMouseDown: e => {
+                  if (e.button === 1) {
+                    e.preventDefault();
+                    this.onRemoveTab(e, index);
+                  }
+                },
+                draggable: true,
+                onDragStart: e => this.onTabDragStart(e, index),
+                onDragOver: e => this.onTabDragOver(e, index),
+                onDragLeave: e => this.onTabDragLeave(e),
+                onDrop: e => this.onTabDrop(e, index),
+                onDragEnd: e => this.onTabDragEnd(e),
+                onContextMenu: e => this.onTabContextMenu(e, index)
+              },
+              this.state.editingTabIndex === index
+                ? h("input", {
+                  type: "text",
+                  className: "query-tab-name-input",
+                  value: this.state.editingTabName,
+                  onChange: e => this.setState({editingTabName: e.target.value}),
+                  onBlur: e => this.onTabNameSubmit(e, index),
+                  onKeyPress: e => {
+                    if (e.key === "Enter") {
+                      this.onTabNameSubmit(e, index);
                     }
                   },
-                  draggable: true,
-                  onDragStart: e => this.onTabDragStart(e, index),
-                  onDragOver: e => this.onTabDragOver(e, index),
-                  onDragLeave: e => this.onTabDragLeave(e),
-                  onDrop: e => this.onTabDrop(e, index),
-                  onDragEnd: e => this.onTabDragEnd(e),
-                  onContextMenu: e => this.onTabContextMenu(e, index)
-                },
-                  this.state.editingTabIndex === index
-                    ? h("input", {
-                      type: "text",
-                      className: "query-tab-name-input",
-                      value: this.state.editingTabName,
-                      onChange: e => this.setState({ editingTabName: e.target.value }),
-                      onBlur: e => this.onTabNameSubmit(e, index),
-                      onKeyPress: e => {
-                        if (e.key === "Enter") {
-                          this.onTabNameSubmit(e, index);
-                        }
-                      },
-                      onKeyDown: e => {
-                        if (e.key === "Escape") {
-                          this.setState({
-                            editingTabIndex: -1,
-                            editingTabName: ""
-                          });
-                        }
-                        e.stopPropagation();
-                      },
-                      autoFocus: true,
-                      onClick: e => e.stopPropagation()
-                    })
-                    : h("span", {
-                      className: "query-tab-name",
-                      onDoubleClick: e => this.onTabNameEdit(e, index),
-                      title: "Double-click to edit tab name"
-                    }, tab.name),
-                  h("span", {
-                    className: "query-tab-close",
-                    onClick: e => this.onRemoveTab(e, index),
-                    title: "Close tab"
-                  }, "×")
-                )
-              ),
-              h("div", {
-                className: "add-tab-button",
-                onClick: this.onAddTab,
-                title: "Add new query tab"
-              }, "+")
+                  onKeyDown: e => {
+                    if (e.key === "Escape") {
+                      this.setState({
+                        editingTabIndex: -1,
+                        editingTabName: ""
+                      });
+                    }
+                    e.stopPropagation();
+                  },
+                  autoFocus: true,
+                  onClick: e => e.stopPropagation()
+                })
+                : h("span", {
+                  className: "query-tab-name",
+                  onDoubleClick: e => this.onTabNameEdit(e, index),
+                  title: "Double-click to edit tab name"
+                }, tab.name),
+              h("span", {
+                className: "query-tab-close",
+                onClick: e => this.onRemoveTab(e, index),
+                title: "Close tab"
+              }, "×")
+              )
             ),
-            h("div", { className: "query-editor" },
-              h("pre", { className: "query-highlight", ref: "queryHighlight", "aria-hidden": "true" },
-                h("code", { className: "language-sql", ref: "queryHighlightCode" })
+            h("div", {
+              className: "add-tab-button",
+              onClick: this.onAddTab,
+              title: "Add new query tab"
+            }, "+")
+            ),
+            h("div", {className: "query-editor"},
+              h("pre", {className: "query-highlight", ref: "queryHighlight", "aria-hidden": "true"},
+                h("code", {className: "language-sql", ref: "queryHighlightCode"})
               ),
               h("textarea", {
                 id: "query",
@@ -3982,17 +3980,17 @@ class App extends React.Component {
                 onChange: this.onQueryInput,
                 onKeyDown: (e) => {
                   if (e.key === "Alt" && !this.state.isAltPressed) {
-                    this.setState({ isAltPressed: true });
+                    this.setState({isAltPressed: true});
                   }
                 },
                 onKeyUp: (e) => {
                   if (e.key === "Alt" && this.state.isAltPressed) {
-                    this.setState({ isAltPressed: false });
+                    this.setState({isAltPressed: false});
                   }
                 },
                 onBlur: () => {
                   if (this.state.isAltPressed) {
-                    this.setState({ isAltPressed: false });
+                    this.setState({isAltPressed: false});
                   }
                 }
               })
@@ -4073,21 +4071,21 @@ class App extends React.Component {
                 h("a", {href: "https://developer.salesforce.com/docs/platform/graphql/guide/query-record-examples.html", target: "_blank"}, "GraphQL"),
                 " query in the box above and press Export."
               ),
-              h("p", { className: "slds-m-bottom_x-small" }, "Press Ctrl+Space to insert all field name autosuggestions or to load suggestions for field values."),
+              h("p", {className: "slds-m-bottom_x-small"}, "Press Ctrl+Space to insert all field name autosuggestions or to load suggestions for field values."),
               h("p", {className: "slds-m-bottom_x-small"}, "Press Alt + 1-9 to quickly select the corresponding autocomplete suggestion."),
-              h("p", { className: "slds-m-bottom_x-small" }, "Press Ctrl+' to wrap the selected text in single quotes, or remove them if already present."),
-              h("p", { className: "slds-m-bottom_x-small" }, "Press Ctrl+Enter or F5 to execute the export."),
-              h("p", { className: "slds-m-bottom_x-small" }, "Those shortcuts can be customized in chrome://extensions/shortcuts"),
+              h("p", {className: "slds-m-bottom_x-small"}, "Press Ctrl+' to wrap the selected text in single quotes, or remove them if already present."),
+              h("p", {className: "slds-m-bottom_x-small"}, "Press Ctrl+Enter or F5 to execute the export."),
+              h("p", {className: "slds-m-bottom_x-small"}, "Those shortcuts can be customized in chrome://extensions/shortcuts"),
               h("p", {className: "slds-m-bottom_x-small"}, "In the query search bar, type ? to list queried objects (e.g. ?Account type to search Account queries for \"type\")."),
-              h("p", { className: "slds-m-bottom_x-small" }, "Supports the full SOQL language. The columns in the CSV output depend on the returned data. Using subqueries may cause the output to grow rapidly."),
-              h("p", { className: "slds-m-bottom_x-small" }, "For large result sets, pick Bulk API 2.0. The query then runs asynchronously on Salesforce and the result is downloaded straight to a CSV file instead of being rendered into the table, which is what usually freezes the tab. The job keeps running if you close or reload this page, and is picked back up when you return. Threads do not apply, since Salesforce parallelises bulk queries server-side.")
+              h("p", {className: "slds-m-bottom_x-small"}, "Supports the full SOQL language. The columns in the CSV output depend on the returned data. Using subqueries may cause the output to grow rapidly."),
+              h("p", {className: "slds-m-bottom_x-small"}, "For large result sets, pick Bulk API 2.0. The query then runs asynchronously on Salesforce and the result is downloaded straight to a CSV file instead of being rendered into the table, which is what usually freezes the tab. The job keeps running if you close or reload this page, and is picked back up when you return. Threads do not apply, since Salesforce parallelises bulk queries server-side.")
             ),
-            h("div", { hidden: !model.showAI },
-              h("h3", { className: "slds-text-heading_small slds-m-top_medium slds-m-left_xxx-small" }, "Agentforce SOQL query builder"),
-              h("p", { className: "slds-m-bottom_xx-small slds-m-left_xxx-small" }, "Enter a description of the SOQL you want to be generated"),
-              h("textarea", { id: "prompt", ref: "prompt" }),
-              h("div", { className: "slds-text-align_right slds-m-top_small" },
-                h("button", { tabIndex: 1, onClick: this.onGenerateSoql, title: "Generate SOQL", className: "slds-button slds-button_brand" }, "Generate SOQL")
+            h("div", {hidden: !model.showAI},
+              h("h3", {className: "slds-text-heading_small slds-m-top_medium slds-m-left_xxx-small"}, "Agentforce SOQL query builder"),
+              h("p", {className: "slds-m-bottom_xx-small slds-m-left_xxx-small"}, "Enter a description of the SOQL you want to be generated"),
+              h("textarea", {id: "prompt", ref: "prompt"}),
+              h("div", {className: "slds-text-align_right slds-m-top_small"},
+                h("button", {tabIndex: 1, onClick: this.onGenerateSoql, title: "Generate SOQL", className: "slds-button slds-button_brand"}, "Generate SOQL")
               )
             )
           )),
@@ -4104,54 +4102,53 @@ class App extends React.Component {
               flexDirection: "column"
             }
           },
-          h("div", { className: "slds-card__body slds-card__body_inner", style: { flex: "1 1 0", minHeight: 0, display: "flex", flexDirection: "column" } },
-            h("div", { className: "result-bar" },
-              h("h3", { className: "slds-text-heading_small" }, "Export Result"),
-              h("div", { className: "slds-button-group slds-m-left_small" },
-                h("button", { className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onCopyAsExcel, title: "Copy exported data to clipboard for pasting into Excel or similar" },
-                  h("svg", { className: "slds-button__icon slds-button__icon_left" }, h("use", { xlinkHref: "symbols.svg#copy" })), "Excel"
+          h("div", {className: "slds-card__body slds-card__body_inner", style: {flex: "1 1 0", minHeight: 0, display: "flex", flexDirection: "column"}},
+            h("div", {className: "result-bar"},
+              h("h3", {className: "slds-text-heading_small"}, "Export Result"),
+              h("div", {className: "slds-button-group slds-m-left_small"},
+                h("button", {className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onCopyAsExcel, title: "Copy exported data to clipboard for pasting into Excel or similar"},
+                  h("svg", {className: "slds-button__icon slds-button__icon_left"}, h("use", {xlinkHref: "symbols.svg#copy"})), "Excel"
                 ),
-                h("button", { className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onCopyAsCsv, title: "Copy exported data to clipboard for saving as a CSV file" },
-                  h("svg", { className: "slds-button__icon slds-button__icon_left" }, h("use", { xlinkHref: "symbols.svg#copy" })), "CSV"
+                h("button", {className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onCopyAsCsv, title: "Copy exported data to clipboard for saving as a CSV file"},
+                  h("svg", {className: "slds-button__icon slds-button__icon_left"}, h("use", {xlinkHref: "symbols.svg#copy"})), "CSV"
                 ),
                 isOptionEnabled("export-json", this.state.hideButtonsOption, true)
-                  ? h("button", { className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onCopyAsJson, title: "Copy raw API output to clipboard" },
-                    h("svg", { className: "slds-button__icon slds-button__icon_left" }, h("use", { xlinkHref: "symbols.svg#copy" })), "JSON"
+                  ? h("button", {className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onCopyAsJson, title: "Copy raw API output to clipboard"},
+                    h("svg", {className: "slds-button__icon slds-button__icon_left"}, h("use", {xlinkHref: "symbols.svg#copy"})), "JSON"
                   ) : null,
                 isOptionEnabled("export-markdown", this.state.hideButtonsOption, false)
-                  ? h("button", { className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isBulk(), onClick: this.onCopyAsMarkdown, title: "Copy exported data as a Markdown table" },
-                    h("svg", { className: "slds-button__icon slds-button__icon_left" }, h("use", { xlinkHref: "symbols.svg#copy" })), "Markdown"
+                  ? h("button", {className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isBulk(), onClick: this.onCopyAsMarkdown, title: "Copy exported data as a Markdown table"},
+                    h("svg", {className: "slds-button__icon slds-button__icon_left"}, h("use", {xlinkHref: "symbols.svg#copy"})), "Markdown"
                   ) : null,
-                h("button", { className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onDownloadAsCsv, title: "Download as a CSV file" },
-                  h("svg", { className: "slds-button__icon slds-button__icon_left" }, h("use", { xlinkHref: "symbols.svg#download" })), "CSV"
+                h("button", {className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onDownloadAsCsv, title: "Download as a CSV file"},
+                  h("svg", {className: "slds-button__icon slds-button__icon_left"}, h("use", {xlinkHref: "symbols.svg#download"})), "CSV"
                 ),
                 h("button", {
                   className: "slds-button slds-button_neutral",
                   disabled: !model.canCopy() || model.isBulk(),
                   onClick: (e) => { if (!model.canDownloadXlsx()) { e.preventDefault(); e.currentTarget.blur(); return; } this.onDownloadAsXlsx(); },
-                  style: ((model.canCopy() && !model.canDownloadXlsx()) || model.isBulk()) ? { color: "#c9c7c5", cursor: "not-allowed" } : {},
+                  style: ((model.canCopy() && !model.canDownloadXlsx()) || model.isBulk()) ? {color: "#c9c7c5", cursor: "not-allowed"} : {},
                   title: (() => {
                     if (model.isBulk()) return "Not available for Bulk API exports";
                     if (!model.canCopy() || model.canDownloadXlsx()) return "Download as an XLSX file";
                     const rowCount = model.exportedData ? model.exportedData.getVisibleTable().length : 0;
-                    const colCount = rowCount > 0 ? model.exportedData.getVisibleTable()[0].length : 0;
                     return (rowCount > 1048576)
                       ? "Dataset exceeds Excel's row limit (> 1,048,576 rows). Use CSV instead."
                       : "Dataset is too large for XLSX (> 2M cells). Use CSV instead.";
                   })()
                 },
-                  h("svg", { className: "slds-button__icon slds-button__icon_left" }, h("use", { xlinkHref: "symbols.svg#download" })), "XLSX"
+                h("svg", {className: "slds-button__icon slds-button__icon_left"}, h("use", {xlinkHref: "symbols.svg#download"})), "XLSX"
                 ),
-                h("button", { className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onPrefHideRelationsChange, title: `${model.prefHideRelations ? "Show" : "Hide"} Object Columns` },
-                  h("svg", { className: `slds-button__icon ${model.prefHideRelations ? "" : "disabled"}` },
-                    h("use", { xlinkHref: "symbols.svg#hide" })
+                h("button", {className: "slds-button slds-button_neutral", disabled: !model.canCopy() || model.isResultTableHidden(), onClick: this.onPrefHideRelationsChange, title: `${model.prefHideRelations ? "Show" : "Hide"} Object Columns`},
+                  h("svg", {className: `slds-button__icon ${model.prefHideRelations ? "" : "disabled"}`},
+                    h("use", {xlinkHref: "symbols.svg#hide"})
                   )
                 ),
                 isOptionEnabled("delete", this.state.hideButtonsOption)
-                  ? h("button", { className: "slds-button slds-button_destructive delete-btn", disabled: !model.canDelete() || model.isResultTableHidden(), onClick: this.onDeleteRecords, title: "Open the 'Data Import' page with preloaded records to delete (< 20k records). 'Id' field needs to be queried" }, "Delete Records") : null,
+                  ? h("button", {className: "slds-button slds-button_destructive delete-btn", disabled: !model.canDelete() || model.isResultTableHidden(), onClick: this.onDeleteRecords, title: "Open the 'Data Import' page with preloaded records to delete (< 20k records). 'Id' field needs to be queried"}, "Delete Records") : null,
               ),
-              model.exportedData && model.exportedData.table[0]?.length > 0 && !model.exportError && !model.isResultTableHidden() ? h("div", { className: "slds-form-element" },
-                h("div", { className: "slds-form-element__control slds-input-has-icon slds-input-has-icon_left slds-m-left_small slds-button-group" },
+              model.exportedData && model.exportedData.table[0]?.length > 0 && !model.exportError && !model.isResultTableHidden() ? h("div", {className: "slds-form-element"},
+                h("div", {className: "slds-form-element__control slds-input-has-icon slds-input-has-icon_left slds-m-left_small slds-button-group"},
                   h("input", {
                     ref: "resultsFilter",
                     className: "slds-input slds-button slds-m-around_none",
@@ -4164,8 +4161,8 @@ class App extends React.Component {
                     value: model.resultsFilter,
                     onInput: this.onResultsFilterInput
                   }),
-                  h("button", { className: "toggle expand slds-button slds-button_neutral slds-button_last" + (this.state.isDropdownOpen ? " contract" : " expand"), title: "Show More Filters", disabled: !model.exportedData, onClick: () => this.setState({ isDropdownOpen: !this.state.isDropdownOpen }) }, h("div", { className: "button-toggle-icon" })),
-                  this.state.isDropdownOpen && h("div", { className: "dropdown-menu" },
+                  h("button", {className: "toggle expand slds-button slds-button_neutral slds-button_last" + (this.state.isDropdownOpen ? " contract" : " expand"), title: "Show More Filters", disabled: !model.exportedData, onClick: () => this.setState({isDropdownOpen: !this.state.isDropdownOpen})}, h("div", {className: "button-toggle-icon"})),
+                  this.state.isDropdownOpen && h("div", {className: "dropdown-menu"},
                     model.exportedData?.table[0]
                       ?.filter(column => column !== "_")
                       .map(column =>
@@ -4182,21 +4179,21 @@ class App extends React.Component {
                             this.setState({}); // Trigger re-render
                           }
                         },
-                          h("input", {
-                            type: "checkbox",
-                            checked: model.filterColumns?.includes(column) || false,
-                            readOnly: true
-                          }),
-                          column
+                        h("input", {
+                          type: "checkbox",
+                          checked: model.filterColumns?.includes(column) || false,
+                          readOnly: true
+                        }),
+                        column
                         )
                       )
                   )
                 )
               ) : null,
-              h("span", { className: "result-status flex-right" },
-                h("span", { className: `slds-badge slds-theme_${model.exportError ? "error" : "success"}` }, model.exportStatus),
-                perf && h("span", { className: "result-info", title: perf.batchStats }, perf.text),
-                h("button", { className: "slds-button slds-button_destructive slds-m-left_small", disabled: !model.isWorking || model.isBulk(), onClick: this.onStopExport }, "Stop")
+              h("span", {className: "result-status flex-right"},
+                h("span", {className: `slds-badge slds-theme_${model.exportError ? "error" : "success"}`}, model.exportStatus),
+                perf && h("span", {className: "result-info", title: perf.batchStats}, perf.text),
+                h("button", {className: "slds-button slds-button_destructive slds-m-left_small", disabled: !model.isWorking || model.isBulk(), onClick: this.onStopExport}, "Stop")
               ),
             ),
             h("textarea", {
@@ -4204,7 +4201,7 @@ class App extends React.Component {
               readOnly: true,
               value: nullToEmptyString(model.exportError),
               hidden: model.exportError == null,
-              style: { flex: "1 1 0", minHeight: 0, resize: "none" }
+              style: {flex: "1 1 0", minHeight: 0, resize: "none"}
             }),
             h("div", {
               className: "slds-text-body_small slds-text-color_weak slds-p-around_medium",
@@ -4215,14 +4212,14 @@ class App extends React.Component {
             h("div", {
               ref: "scroller",
               hidden: model.exportError != null || model.isResultTableHidden(),
-              style: { flex: "1 1 0", minHeight: 0, maxHeight: "100%", overflowY: "auto" }
+              style: {flex: "1 1 0", minHeight: 0, maxHeight: "100%", overflowY: "auto"}
             }
             )
           )
         ),
         this.state.contextMenu && h("div", {
           className: "context-menu-overlay",
-          style: { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: 1000 },
+          style: {position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: 1000},
           onClick: this.onCloseContextMenu,
           onContextMenu: this.onOverlayContextMenu
         }),
@@ -4278,9 +4275,9 @@ class App extends React.Component {
   sfConn.getSession(sfHost).then(() => {
 
     let root = document.getElementById("root");
-    let model = new Model({ sfHost, args });
+    let model = new Model({sfHost, args});
     model.reactCallback = cb => {
-      ReactDOM.render(h(App, { model }), root, cb);
+      ReactDOM.render(h(App, {model}), root, cb);
     };
 
     // Update host and sfLink after session is established (for OAuth redirect case)
@@ -4290,7 +4287,7 @@ class App extends React.Component {
       model.orgName = model.sfHost.split(".")[0]?.toUpperCase() || "";
     }
 
-    ReactDOM.render(h(App, { model }), root);
+    ReactDOM.render(h(App, {model}), root);
   });
 
 }
@@ -4305,7 +4302,7 @@ function stripCsvHeaderRow(csv) {
 }
 
 /**
- * Fast, read-only preview of the first CSV rows. 
+ * Fast, read-only preview of the first CSV rows.
  * Skips parsing gracefully if the arbitrary cut lands inside a quoted newline.
  */
 function buildCsvPreview(csv, rowLimit = 20) {
@@ -4321,7 +4318,7 @@ function buildCsvPreview(csv, rowLimit = 20) {
   const head = cut === -1 ? csv : csv.slice(0, cut);
   try {
     const rows = csvParse(head, ",");
-    return rows.length > 1 ? { header: rows[0], rows: rows.slice(1) } : null;
+    return rows.length > 1 ? {header: rows[0], rows: rows.slice(1)} : null;
   } catch {
     return null;
   }

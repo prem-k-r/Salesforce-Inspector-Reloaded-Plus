@@ -1135,64 +1135,64 @@ class App extends React.Component {
           model.showOptions && h("div", {},
             h("h2", {id: "deployment-settings-heading", className: "options-card__title slds-text-title_bold slds-p-horizontal_small slds-m-horizontal_medium slds-m-top_xx-small slds-m-bottom_x-small"}, "Deployment Settings"),
             h("section", {className: "options-card slds-box slds-theme_default slds-m-horizontal_medium slds-m-top_none slds-m-bottom_small", "aria-labelledby": "deployment-settings-heading"},
-            h("div", {className: "options-grid"},
-              Object.entries(model.deployOptions)
-                .filter(([_, value]) => typeof value === "boolean")
-                .map(([key, value]) =>
-                  h("label", {className: "slds-checkbox_toggle options-toggle slds-m-around_none", key},
-                    h("span", {className: "slds-form-element__label slds-p-top_none slds-m-bottom_none"}, key.replace(/([A-Z])/g, " $1").replace(/^./, str => str.toUpperCase())),
-                    h("input", {type: "checkbox", name: key, checked: value, onChange: this.onUpdateDeployOptions}),
-                    h("span", {className: "slds-checkbox_faux_container"},
-                      h("span", {className: "slds-checkbox_faux"})
+              h("div", {className: "options-grid"},
+                Object.entries(model.deployOptions)
+                  .filter(([_, value]) => typeof value === "boolean")
+                  .map(([key, value]) =>
+                    h("label", {className: "slds-checkbox_toggle options-toggle slds-m-around_none", key},
+                      h("span", {className: "slds-form-element__label slds-p-top_none slds-m-bottom_none"}, key.replace(/([A-Z])/g, " $1").replace(/^./, str => str.toUpperCase())),
+                      h("input", {type: "checkbox", name: key, checked: value, onChange: this.onUpdateDeployOptions}),
+                      h("span", {className: "slds-checkbox_faux_container"},
+                        h("span", {className: "slds-checkbox_faux"})
+                      )
                     )
                   )
-                )
-            ),
-            h("div", {className: "slds-grid slds-wrap slds-m-top_medium"},
-              h("div", {className: "slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-right_small"},
-                h(Combobox, {
-                  id: "sfir-test-level",
-                  label: "Test Level",
-                  labelClassName: "slds-p-around_none slds-m-horizontal_none slds-m-top_none slds-m-bottom_xx-small",
-                  value: model.deployOptions.testLevel,
-                  options: [
-                    {value: "NoTestRun", label: "No Test Run"},
-                    {value: "RunSpecifiedTests", label: "Run Specified Tests"},
-                    {value: "RunRelevantTests", label: "Run Relevant Tests (beta)"},
-                    {value: "RunLocalTests", label: "Run Local Tests"},
-                    {value: "RunAllTestsInOrg", label: "Run All Tests in Org"}
-                  ],
-                  onChange: (val) => {
-                    model.deployOptions.testLevel = val;
-                    if (val === "RunSpecifiedTests") {
-                      setTimeout(() => {
-                        const specifiedTestsInput = document.querySelector('input[placeholder="Comma-separated test class names"]');
-                        if (specifiedTestsInput) {
-                          specifiedTestsInput.focus();
-                        }
-                      }, 0);
-                    }
-                    model.didUpdate();
-                  }
-                })
               ),
-              model.deployOptions.testLevel === "RunSpecifiedTests" && h("div", {className: "slds-size_1-of-1 slds-medium-size_3-of-4"},
-                h("label", {className: "slds-form-element__label slds-p-around_none slds-m-horizontal_none slds-m-top_none slds-m-bottom_xx-small"}, "Specified Tests"),
-                h("div", {className: "slds-form-element__control"},
-                  h("input", {
-                    type: "text",
-                    className: "slds-input",
-                    placeholder: "Comma-separated test class names",
-                    value: model.deployOptions.runTests || "",
-                    onChange: (e) => {
-                      model.deployOptions.runTests = e.target.value;
+              h("div", {className: "slds-grid slds-wrap slds-m-top_medium"},
+                h("div", {className: "slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-right_small"},
+                  h(Combobox, {
+                    id: "sfir-test-level",
+                    label: "Test Level",
+                    labelClassName: "slds-p-around_none slds-m-horizontal_none slds-m-top_none slds-m-bottom_xx-small",
+                    value: model.deployOptions.testLevel,
+                    options: [
+                      {value: "NoTestRun", label: "No Test Run"},
+                      {value: "RunSpecifiedTests", label: "Run Specified Tests"},
+                      {value: "RunRelevantTests", label: "Run Relevant Tests (beta)"},
+                      {value: "RunLocalTests", label: "Run Local Tests"},
+                      {value: "RunAllTestsInOrg", label: "Run All Tests in Org"}
+                    ],
+                    onChange: (val) => {
+                      model.deployOptions.testLevel = val;
+                      if (val === "RunSpecifiedTests") {
+                        setTimeout(() => {
+                          const specifiedTestsInput = document.querySelector('input[placeholder="Comma-separated test class names"]');
+                          if (specifiedTestsInput) {
+                            specifiedTestsInput.focus();
+                          }
+                        }, 0);
+                      }
                       model.didUpdate();
                     }
                   })
+                ),
+                model.deployOptions.testLevel === "RunSpecifiedTests" && h("div", {className: "slds-size_1-of-1 slds-medium-size_3-of-4"},
+                  h("label", {className: "slds-form-element__label slds-p-around_none slds-m-horizontal_none slds-m-top_none slds-m-bottom_xx-small"}, "Specified Tests"),
+                  h("div", {className: "slds-form-element__control"},
+                    h("input", {
+                      type: "text",
+                      className: "slds-input",
+                      placeholder: "Comma-separated test class names",
+                      value: model.deployOptions.runTests || "",
+                      onChange: (e) => {
+                        model.deployOptions.runTests = e.target.value;
+                        model.didUpdate();
+                      }
+                    })
+                  )
                 )
               )
             )
-          )
           ),
           h("div", {id: "result-table", ref: "scroller"},
             model.metadataObjects

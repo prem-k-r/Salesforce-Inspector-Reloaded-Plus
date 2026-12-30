@@ -1008,7 +1008,7 @@ class FieldRow extends React.Component {
             className: "slds-button__icon fillAccent",
             "aria-hidden": "true"
           },
-            h("use", {xlinkHref: "symbols.svg#clone"})
+          h("use", {xlinkHref: "symbols.svg#clone"})
           )
           )
         ),
@@ -1951,13 +1951,9 @@ class App extends React.Component {
     });
   };
 
-  copyFieldsCsv = () => {
-    return copyWithToast(this, () => copyToClipboard(this.exportFieldsCsv()));
-  };
+  copyFieldsCsv = () => copyWithToast(this, () => copyToClipboard(this.exportFieldsCsv()));
 
-  copyFieldsExcel = () => {
-    return copyWithToast(this, () => copyToClipboard(this.exportFieldsCsv("\t")));
-  };
+  copyFieldsExcel = () => copyWithToast(this, () => copyToClipboard(this.exportFieldsCsv("\t")));
 
   onShowDeploymentStatus = (index) => {
     const field = this.state.fields[index];

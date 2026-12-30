@@ -307,8 +307,8 @@ export class Model {
           // 2. Excel Web Page Frameset (Data was moved to a separate _files/sheet001.htm subfolder by Excel)
           if (doc.querySelector("frameset, frame") || headerText.includes("excel workbook frameset")) {
             throw new Error(
-              "This file was saved as an HTML Web Page by Excel. " +
-              "Please open it in Excel and select 'Save As' -> 'Excel Workbook (*.xlsx)' before uploading."
+              "This file was saved as an HTML Web Page by Excel. "
+              + "Please open it in Excel and select 'Save As' -> 'Excel Workbook (*.xlsx)' before uploading."
             );
           }
         }
@@ -508,9 +508,9 @@ export class Model {
       let importAction = self.importAction;
 
       if (importAction == "delete" || importAction == "undelete" || importAction == "hardDelete") {
-        yield { value: "Id", title: "Record ID" };
+        yield {value: "Id", title: "Record ID"};
       } else if (importAction == "deleteMetadata") {
-        yield { value: "DeveloperName", title: "Developer Name" };
+        yield {value: "DeveloperName", title: "Developer Name"};
       } else {
         let sobjectName = self.importType;
         let sobjectDescribe = self.describeInfo.describeSobject(self.apiType == "Tooling", sobjectName).sobjectDescribe;
@@ -518,31 +518,31 @@ export class Model {
           let idFieldName = self.idFieldName();
           for (let field of sobjectDescribe.fields) {
             if (field.createable || field.updateable) {
-              yield { value: field.name, title: field.label };
+              yield {value: field.name, title: field.label};
               for (let referenceSobjectName of field.referenceTo) {
                 let referenceSobjectDescribe = self.describeInfo.describeSobject(self.apiType == "Tooling", referenceSobjectName).sobjectDescribe;
                 if (referenceSobjectDescribe) {
                   for (let referenceField of referenceSobjectDescribe.fields) {
                     if (referenceField.idLookup) {
-                      yield { value: field.relationshipName + ":" + referenceSobjectDescribe.name + ":" + referenceField.name, title: referenceField.label + " (External ID)" };
+                      yield {value: field.relationshipName + ":" + referenceSobjectDescribe.name + ":" + referenceField.name, title: referenceField.label + " (External ID)"};
                     }
                   }
                 }
               }
             } else if (field.idLookup && field.name.toLowerCase() == idFieldName.toLowerCase()) {
-              yield { value: field.name, title: field.label };
+              yield {value: field.name, title: field.label};
             } else if (importAction == "upsertMetadata") {
               if (["DeveloperName", "MasterLabel"].includes(field.name) || field.custom) {
-                yield { value: field.name, title: field.label };
+                yield {value: field.name, title: field.label};
               }
             }
           }
         }
       }
-      yield { value: "__Status", title: "Import Status" };
-      yield { value: "__Id", title: "Result ID" };
-      yield { value: "__Action", title: "Result Action" };
-      yield { value: "__Errors", title: "Result Errors" };
+      yield {value: "__Status", title: "Import Status"};
+      yield {value: "__Id", title: "Result ID"};
+      yield {value: "__Action", title: "Result Action"};
+      yield {value: "__Errors", title: "Result Errors"};
     }());
   }
 
@@ -938,7 +938,7 @@ export class Model {
     }
   }
 
-  // Serializes queued rows into CSV payloads. Splits payloads to stay under 
+  // Serializes queued rows into CSV payloads. Splits payloads to stay under
   // Salesforce's ~100 MB raw CSV per-job limit. Ignores columns starting with "_".
   buildBulkCsvChunks() {
     const header = this.importData.importTable.header;
@@ -1679,7 +1679,7 @@ function csvSerialize(table, separator) {
 }
 
 /**
- * Removes the header row from result CSVs for concatenation. 
+ * Removes the header row from result CSVs for concatenation.
  * Safe to cut at the first newline since field names never contain them.
  */
 function stripCsvHeaderRow(csv) {
@@ -2234,7 +2234,6 @@ export class App extends React.Component {
           }, (complete || failed) ? `Download Failed (${(job.recordsFailed || 0).toLocaleString()})` : "Download Failed"),
           h("button", {
             key: "refresh",
-            key: "refresh",
             type: "button",
             className: "slds-button slds-button_neutral",
             hidden: complete || failed,
@@ -2243,7 +2242,6 @@ export class App extends React.Component {
           }, "Refresh status"),
           h("button", {
             key: "abort",
-            key: "abort",
             type: "button",
             className: "slds-button slds-button_destructive",
             hidden: complete || failed,
@@ -2251,7 +2249,6 @@ export class App extends React.Component {
             title: "Ask Salesforce to cancel this job"
           }, "Abort"),
           h("button", {
-            key: "toggle",
             key: "toggle",
             type: "button",
             className: "slds-button slds-button_neutral",
@@ -2393,9 +2390,9 @@ export class App extends React.Component {
                                     dropdownWidth: "calc(100% * 4/3)",
                                     showSecondaryText: true,
                                     options: model.sobjectList().map(s => ({
-                                      value: s.name,            // API Name
-                                      label: s.name,            // Primary display text
-                                      title: s.label,           // Hover tooltip
+                                      value: s.name, // API Name
+                                      label: s.name, // Primary display text
+                                      title: s.label, // Hover tooltip
                                       // Only show secondary text if the API name and Label are different
                                       secondaryText: s.name !== s.label ? s.label : undefined
                                     })),
@@ -2428,7 +2425,7 @@ export class App extends React.Component {
                               h(Combobox, {
                                 id: "form-external-id",
                                 isSearchable: true,
-                                options: model.idLookupList().map(s => ({ label: s, value: s, title: s })),
+                                options: model.idLookupList().map(s => ({label: s, value: s, title: s})),
                                 value: model.externalId,
                                 disabled: model.isWorking(),
                                 hasError: !!model.externalIdError(),
@@ -2731,7 +2728,7 @@ class ColumnMapper extends React.Component {
     this.onColumnValueKeyDown = this.onColumnValueKeyDown.bind(this);
     this.onColumnSkipClick = this.onColumnSkipClick.bind(this);
   }
-  onColumnValueBlur(e) {
+  onColumnValueBlur() {
     let {model} = this.props;
     model.updateImportTableResult();
     model.didUpdate();
@@ -2749,38 +2746,38 @@ class ColumnMapper extends React.Component {
   }
   render() {
     let {model, column} = this.props;
-   
+
     // Check if the column is skipped (starts with _)
     let isSkipped = column.isColumnSkipped() && model.greyOutSkippedColumns;
     let widthClass = column.columnError() ? "slds-size_8-of-12" : "slds-size_12-of-12";
-   
+
     return h("div", {className: "slds-form-element__row"},
       h("div", {className: "slds-form-element slds-size_1-of-1"},
         h("label", {className: "slds-form-element__label"}, column.columnOriginalValue),
         h("div", {className: "slds-form-element__control slds-grid"},
           h(Combobox, {
             className: widthClass + (isSkipped ? " slds-disabled" : ""),
-            style: isSkipped ? { opacity: 0.75 } : {},
+            style: isSkipped ? {opacity: 0.75} : {},
             isSearchable: true,
             fixedDropdown: true,
             options: model.columnList().map(s => ({
               value: s.value,
-              label: s.value,         // Selected = API
-              title: s.title,         // Hover = Label
-              secondaryText: s.title  // Dropdown Hint = Label
+              label: s.value, // Selected = API
+              title: s.title, // Hover = Label
+              secondaryText: s.title // Dropdown Hint = Label
             })),
             value: column.columnValue,
             disabled: model.isWorking(),
             hasError: !!column.columnError(),
-            showSecondaryText: true,  // Display "API Name - Label" format
+            showSecondaryText: true, // Display "API Name - Label" format
             onChange: (val) => {
               column.columnValue = val;
               model.didUpdate();
             },
-            onBlur: this.onColumnValueBlur, 
+            onBlur: this.onColumnValueBlur,
             onKeyDown: this.onColumnValueKeyDown,
           }),
-          h("div", {className: "slds-size_4-of-12 slds-text-align_right", hidden: !column.columnError(), style: { paddingLeft: "0.5rem", flexShrink: 0 }},
+          h("div", {className: "slds-size_4-of-12 slds-text-align_right", hidden: !column.columnError(), style: {paddingLeft: "0.5rem", flexShrink: 0}},
             h("span", {className: "slds-text-color_error"}, column.columnError()), " ",
             h("button", {className: "slds-button slds-button_neutral", onClick: this.onColumnSkipClick, hidden: model.isWorking(), title: "Don't import this column"}, "Skip")
           )

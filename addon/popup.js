@@ -3835,35 +3835,35 @@ class UserDetails extends React.PureComponent {
                   user.Id,
                   isOptionEnabled("copy-userId", hideButtonsOption)
                     ? h("span", {
-                        className:
+                      className:
                           "sfir-copy-userid-icon"
                           + (this.state.copiedUserId === user.Id ? " copied" : ""),
-                        title:
+                      title:
                           this.state.copiedUserId === user.Id
                             ? "Copied to clipboard"
                             : "Copy to clipboard",
-                        onClick: (e) => {
-                          e.stopPropagation();
-                          this.handleUserIdCopy(e, user.Id);
-                        },
-                        onMouseEnter: (e) => e.stopPropagation(),
-                        onMouseLeave: (e) => e.stopPropagation()
+                      onClick: (e) => {
+                        e.stopPropagation();
+                        this.handleUserIdCopy(e, user.Id);
                       },
-                      h("svg", {
-                        className: "slds-button__icon slds-m-left_xx-small sfir-vertical-align_sub sfir-copy-userid-icon-copy",
-                        "aria-hidden": "true",
-                      },
-                        h("use", {xlinkHref: "symbols.svg#copy"})
-                      ),
-                      h("svg", {
-                        className: "slds-button__icon sfir-vertical-align_sub sfir-copy-userid-icon-check",
-                        "aria-hidden": "true",
-                      },
-                        h("use", {xlinkHref: "symbols.svg#check"})
-                      ),
-                      this.state.copiedUserId === user.Id
-                        ? h("span", {className: "slds-assistive-text", role: "status"}, "User ID copied")
-                        : null
+                      onMouseEnter: (e) => e.stopPropagation(),
+                      onMouseLeave: (e) => e.stopPropagation()
+                    },
+                    h("svg", {
+                      className: "slds-button__icon slds-m-left_xx-small sfir-vertical-align_sub sfir-copy-userid-icon-copy",
+                      "aria-hidden": "true",
+                    },
+                    h("use", {xlinkHref: "symbols.svg#copy"})
+                    ),
+                    h("svg", {
+                      className: "slds-button__icon sfir-vertical-align_sub sfir-copy-userid-icon-check",
+                      "aria-hidden": "true",
+                    },
+                    h("use", {xlinkHref: "symbols.svg#check"})
+                    ),
+                    this.state.copiedUserId === user.Id
+                      ? h("span", {className: "slds-assistive-text", role: "status"}, "User ID copied")
+                      : null
                     )
                     : null,
                 )
@@ -5135,7 +5135,7 @@ class Autocomplete extends React.PureComponent {
     let {matchingResults, recentItems} = this.props;
     let autocompleteResults = recentItems.length > 0 ? recentItems : matchingResults;
     let {selectedIndex, showResults, scrollToSelectedIndex} = this.state;
-    
+
     if (e.key == "Enter") {
       if (!showResults) {
         this.setState({
@@ -5261,8 +5261,8 @@ class Autocomplete extends React.PureComponent {
       }
     }
     if (
-      this.state.scrollToSelectedIndex !== prevState.scrollToSelectedIndex &&
-      this.selectedItemEl
+      this.state.scrollToSelectedIndex !== prevState.scrollToSelectedIndex
+      && this.selectedItemEl
     ) {
       this.selectedItemEl.scrollIntoView({
         block: "nearest",
@@ -5325,8 +5325,8 @@ class Autocomplete extends React.PureComponent {
                   }
                 },
                 className:
-                  "slds-dropdown__item autocomplete-item " +
-                  (isSelected ? "selected selected-old" : ""),
+                  "slds-dropdown__item autocomplete-item "
+                  + (isSelected ? "selected selected-old" : ""),
                 onClick: (e) => this.onResultClick(e, value),
                 onMouseEnter: () => this.onResultMouseEnter(absoluteIndex),
                 onMouseMove: (e) => this.onResultMouseMove(e, absoluteIndex),

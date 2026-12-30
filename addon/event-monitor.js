@@ -1029,7 +1029,7 @@ class App extends React.Component {
                       value: model.selectedChannel || "",
                       dropdownWidth: "350px",
                       dropdownHeight: "500px",
-                      options: model.channels.map(entity => ({ value: entity.name || "", label: entity.label })),
+                      options: model.channels.map(entity => ({value: entity.name || "", label: entity.label})),
                       disabled: model.isListenning,
                       onChange: this.onChannelSelection
                     })
@@ -1244,7 +1244,7 @@ class App extends React.Component {
             showCheckmark: false,
             disabled: model.generateEventLoading,
             options: model.platformEventHistory.list.map(entry => ({
-              value: String(entry.key), 
+              value: String(entry.key),
               label: entry.channel + " " + (entry.payload.length > 100 ? entry.payload.slice(0, 100) + "..." : entry.payload)
             })),
             onChange: this.onSelectHistoryEntry
@@ -1262,7 +1262,7 @@ class App extends React.Component {
             showCheckmark: false,
             disabled: model.generateEventLoading,
             options: model.platformEventSaved.list.map(entry => ({
-              value: String(entry.key), 
+              value: String(entry.key),
               label: (entry.label || "") + " " + entry.channel
             })),
             onChange: this.onSelectSavedEntry

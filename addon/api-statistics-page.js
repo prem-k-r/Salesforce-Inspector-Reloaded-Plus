@@ -466,40 +466,40 @@ class App extends React.Component {
             `Filtered by: ${errorFilter.label}`
           ),
           this.model.errorMessages.length > 0 ? this.model.errorMessages.map((error, index) =>
-              h("div", {
-                key: index,
-                className: "slds-box" + (index > 0 ? " slds-m-top_small" : "")
-              },
-              h("div", {className: "slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small"},
-                h("div", {className: "slds-col slds-grow-none slds-m-right_small slds-text-heading_small"},
-                  h("span", {className: "slds-badge slds-badge_inverse"}, error.mode.toUpperCase())
-                ),
-                h("div", {className: "slds-col slds-text-body_small slds-text-color_weak"},
-                  new Date(error.timestamp).toLocaleString()
-                ),
-                h("div", {className: "slds-col slds-grow-none"},
-                  h("button", {
-                    type: "button",
-                    className: "slds-button slds-button_neutral slds-button_small",
-                    onClick: () => this.model.copyError(error, this),
-                    title: "Copy this error"
-                  }, "Copy")
-                )
+            h("div", {
+              key: index,
+              className: "slds-box" + (index > 0 ? " slds-m-top_small" : "")
+            },
+            h("div", {className: "slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small"},
+              h("div", {className: "slds-col slds-grow-none slds-m-right_small slds-text-heading_small"},
+                h("span", {className: "slds-badge slds-badge_inverse"}, error.mode.toUpperCase())
               ),
-              error.url && h("div", {className: "slds-text-body_small slds-m-bottom_x-small slds-hyphenate"},
-                h("strong", {}, "URL: "),
-                error.url
+              h("div", {className: "slds-col slds-text-body_small slds-text-color_weak"},
+                new Date(error.timestamp).toLocaleString()
               ),
-              error.method && h("div", {className: "slds-text-body_small slds-m-bottom_x-small"},
-                h("strong", {}, "Method: "),
-                error.method
-              ),
-              h("div", {className: "slds-hyphenate"},
-                h("strong", {}, "Error: "),
-                h("span", {className: "slds-text-color_error"}, error.message)
+              h("div", {className: "slds-col slds-grow-none"},
+                h("button", {
+                  type: "button",
+                  className: "slds-button slds-button_neutral slds-button_small",
+                  onClick: () => this.model.copyError(error, this),
+                  title: "Copy this error"
+                }, "Copy")
               )
-              )
-            ) : h("div", {className: "slds-text-align_center slds-p-vertical_large"},
+            ),
+            error.url && h("div", {className: "slds-text-body_small slds-m-bottom_x-small slds-hyphenate"},
+              h("strong", {}, "URL: "),
+              error.url
+            ),
+            error.method && h("div", {className: "slds-text-body_small slds-m-bottom_x-small"},
+              h("strong", {}, "Method: "),
+              error.method
+            ),
+            h("div", {className: "slds-hyphenate"},
+              h("strong", {}, "Error: "),
+              h("span", {className: "slds-text-color_error"}, error.message)
+            )
+            )
+          ) : h("div", {className: "slds-text-align_center slds-p-vertical_large"},
             h("p", {}, errorFilter
               ? "No recent errors recorded for this item. Only the most recent errors across all calls are kept."
               : "No errors recorded.")

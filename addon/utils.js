@@ -1,4 +1,4 @@
-import { sfConn, apiVersion } from "./inspector.js";
+import {sfConn, apiVersion} from "./inspector.js";
 
 // Browser polyfill for cross-browser compatibility
 if (typeof browser === "undefined") {
@@ -34,8 +34,8 @@ export class Constants {
   static GLOBAL_LINKS_KEY = "globalLinks";
   /** Shared definition for "Exclude users from search (org specific)" */
   static USER_SEARCH_EXCLUSIONS_CHECKBOXES = [
-    { label: " Exclude Portal users", name: "portal", stateKey: "excludePortalUsersFromSearch" },
-    { label: " Exclude Inactive users", name: "inactive", stateKey: "excludeInactiveUsersFromSearch" },
+    {label: " Exclude Portal users", name: "portal", stateKey: "excludePortalUsersFromSearch"},
+    {label: " Exclude Inactive users", name: "inactive", stateKey: "excludeInactiveUsersFromSearch"},
   ];
 }
 
@@ -207,11 +207,11 @@ export function formatDurationMs(ms) {
 
 /**
  * Persists state for an active Bulk API 2.0 job and a history of recent jobs.
- * Scoped per org via domain-prefixed localStorage keys. Synchronizes state 
+ * Scoped per org via domain-prefixed localStorage keys. Synchronizes state
  * across multiple tabs using the 'storage' event.
  */
 export class BulkJobStore {
-  constructor(storageKey, { historyMax = 5, retentionDays = BULK_RESULTS_RETENTION_DAYS } = {}) {
+  constructor(storageKey, {historyMax = 5, retentionDays = BULK_RESULTS_RETENTION_DAYS} = {}) {
     this.storageKey = storageKey;
     this.historyKey = storageKey + "History";
     this.retentionDays = retentionDays;
@@ -246,7 +246,7 @@ export class BulkJobStore {
   // Merge a patch into the stored job. No-op if empty.
   update(patch) {
     const job = this.get();
-    return job ? this.set({ ...job, ...patch }) : null;
+    return job ? this.set({...job, ...patch}) : null;
   }
 
   clear() {
@@ -273,7 +273,7 @@ export class BulkJobStore {
   }
 
   forget(jobId) {
-    this.history.remove({ jobId });
+    this.history.remove({jobId});
     if (this.get()?.jobId === jobId) {
       this.clear();
     }
@@ -285,7 +285,7 @@ export class BulkJobStore {
       if (e.key !== this.storageKey && e.key !== this.historyKey) {
         return;
       }
-      this.history._get();
+      this.history._get(); // eslint-disable-line no-underscore-dangle
       this.pruneHistory();
       callback(this.get());
     };
@@ -540,7 +540,7 @@ export class PromptTemplate {
       isPreview: false,
       inputParams: {
         valueMap: Object.entries(params).reduce((acc, [key, value]) => {
-          acc[`Input:${key}`] = { value };
+          acc[`Input:${key}`] = {value};
           return acc;
         }, {})
       },
@@ -591,7 +591,7 @@ export class PromptTemplate {
  * @returns {Function} A bound spinFor method
  */
 export function createSpinForMethod(context) {
-  return function (promise) {
+  return function(promise) {
     context.spinnerCount++;
     promise
       .catch(err => {
@@ -617,7 +617,7 @@ export function createSpinForMethod(context) {
  */
 export function createChangeGuard() {
   let lastSignature;
-  return function (signature, fn) {
+  return function(signature, fn) {
     let changed = Array.isArray(signature)
       ? !Array.isArray(lastSignature) || signature.length !== lastSignature.length || signature.some((value, i) => value !== lastSignature[i])
       : signature !== lastSignature;
@@ -754,15 +754,15 @@ export function getSalesforceViewLink(sfHost, recordId, parentObjectIdentifier) 
  * for custom objects - never the type of the metadata record itself.
  */
 const OBJECT_MANAGER_PARENT_LOOKUP = {
-  "00N": { sobject: "CustomField", field: "TableEnumOrId" }, // Field
-  "00h": { sobject: "Layout", field: "TableEnumOrId" }, // Page Layout
-  "0M0": { sobject: "FlexiPage", field: "EntityDefinitionId" }, // Lightning Record Page
-  "00b": { sobject: "WebLink", field: "EntityDefinitionId" }, // Button / Link / Action
-  "0AH": { sobject: "CompactLayout", field: "SobjectType" }, // Compact Layout
-  "0IX": { sobject: "FieldSet", field: "EntityDefinitionId" }, // Field Set
-  "012": { sobject: "RecordType", field: "SobjectType" }, // Record Type
-  "01q": { sobject: "ApexTrigger", field: "TableEnumOrId" }, // Apex Trigger
-  "03d": { sobject: "ValidationRule", field: "EntityDefinitionId" }, // Validation Rule
+  "00N": {sobject: "CustomField", field: "TableEnumOrId"}, // Field
+  "00h": {sobject: "Layout", field: "TableEnumOrId"}, // Page Layout
+  "0M0": {sobject: "FlexiPage", field: "EntityDefinitionId"}, // Lightning Record Page
+  "00b": {sobject: "WebLink", field: "EntityDefinitionId"}, // Button / Link / Action
+  "0AH": {sobject: "CompactLayout", field: "SobjectType"}, // Compact Layout
+  "0IX": {sobject: "FieldSet", field: "EntityDefinitionId"}, // Field Set
+  "012": {sobject: "RecordType", field: "SobjectType"}, // Record Type
+  "01q": {sobject: "ApexTrigger", field: "TableEnumOrId"}, // Apex Trigger
+  "03d": {sobject: "ValidationRule", field: "EntityDefinitionId"}, // Validation Rule
 };
 
 // recordId -> resolved parent object (or null). Metadata doesn't change which
@@ -808,7 +808,7 @@ export async function getObjectManagerParent(recordId) {
 export function downloadCsvFile(csvContent, filename) {
   // Add UTF-8 BOM for Excel compatibility with Hebrew and other non-Latin characters
   const BOM = localStorage.getItem("useBomForCsvExport") === "true" ? "\uFEFF" : "";
-  const blob = new Blob([BOM + csvContent], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob([BOM + csvContent], {type: "text/csv;charset=utf-8;"});
 
   const downloadAnchor = document.createElement("a");
   downloadAnchor.download = filename;
@@ -823,16 +823,16 @@ export function downloadCsvFile(csvContent, filename) {
  * @param {string} [sheetName] - The worksheet name (optional). Falls back to filename
  */
 export function downloadXlsxFile(dataArray, filename, sheetName) {
-  if (typeof XLSX === 'undefined') {
+  if (typeof XLSX === "undefined") {
     console.error("SheetJS (xlsx) library is not loaded.");
     return;
   }
 
   // Fallback: derive the sheet name from the filename when none is provided,
   // then trim to Excel's 31-character sheet-name limit.
-  const fallbackSheetName = String(filename || "").replace(/\.xlsx$/i, "").replace(/[\[\]:*?/\\]/g, "_");
+  const fallbackSheetName = String(filename || "").replace(/\.xlsx$/i, "").replace(/[[\]:*?/\\]/g, "_");
   const rawSheetName = (sheetName && String(sheetName).trim()) || fallbackSheetName;
-  const safeSheetName = String(rawSheetName).replace(/[\[\]:*?/\\]/g, "_").substring(0, 31) || "Exported Data";
+  const safeSheetName = String(rawSheetName).replace(/[[\]:*?/\\]/g, "_").substring(0, 31) || "Exported Data";
 
   // Use a slight timeout so the main thread isn't immediately blocked.
   // This allows the browser to register the button click visually.
@@ -1055,7 +1055,7 @@ export class DataCache {
       if (cached.compressed) {
         data = await this._decompressGzip(cached.data);
       }
-      return { data, lastFetch: cached.lastFetch };
+      return {data, lastFetch: cached.lastFetch};
     } catch (e) {
       console.error(`Error reading large data cache for ${cacheKey}:`, e);
       return null;
@@ -1181,7 +1181,7 @@ export class DataCache {
    */
   static async _compressGzip(data) {
     const json = JSON.stringify(data);
-    const blob = new Blob([json], { type: "application/json" });
+    const blob = new Blob([json], {type: "application/json"});
     const stream = blob.stream().pipeThrough(new CompressionStream("gzip"));
     const compressedBlob = await new Response(stream).blob();
     const buffer = await compressedBlob.arrayBuffer();
@@ -1225,7 +1225,7 @@ export class DataCache {
     }
 
     try {
-      await browser.storage.local.set({ [storageKey]: cacheEntry });
+      await browser.storage.local.set({[storageKey]: cacheEntry});
       return true;
     } catch (e) {
       console.error(`Error storing large data cache for ${cacheKey}:`, e);
@@ -1438,8 +1438,8 @@ async function fetchSobjectsList(sfHost, currentFetch, cacheEnabled, cachedSobje
         //https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/resources_describeGlobal.htm
         //https://developer.salesforce.com/docs/atlas.en-us.222.0.api_rest.meta/api_rest/describe_global_with_ifmodified_header.htm
         //If-Modified-Since: <date> format EEE, dd MMM yyyy HH:mm:ss z
-        const headers = lastFetch ? { "If-Modified-Since": new Date(lastFetch).toGMTString() } : {};
-        const describe = await sfConn.rest(url, { headers });
+        const headers = lastFetch ? {"If-Modified-Since": new Date(lastFetch).toGMTString()} : {};
+        const describe = await sfConn.rest(url, {headers});
         //if no modification, we receive a 304 status code and an empty response, so process only if describe is not empty
         if (describe) {
           for (const sobject of describe.sobjects) {
@@ -1534,7 +1534,7 @@ async function fetchSobjectsList(sfHost, currentFetch, cacheEnabled, cachedSobje
       await DataCache.setCachedData(Constants.CACHE_SOBJECTS_LIST, sfHost, sobjectsList, true, true, currentFetch, true);
       //dispatch event when delta cache is set
       window.dispatchEvent(new CustomEvent(Constants.SOBJECTS_LIST_REFRESHED_EVENT, {
-        detail: { sfHost, sobjectsList }
+        detail: {sfHost, sobjectsList}
       }));
     }
 

@@ -446,18 +446,18 @@ Please structure your response in a clear, organized manner using these sections
       // Determine SOQL sort field
       let soqlSortField = "StartTime";
       const validSoqlFields = ["LogUserId", "Operation", "Request", "StartTime", "Status", "LogLength"];
-      
+
       if (validSoqlFields.includes(this.sortColumn)) {
         soqlSortField = this.sortColumn;
       } else if (this.sortColumn === "Action") {
         // Fallback for database query since Action is a locally derived string
-        soqlSortField = "Operation"; 
+        soqlSortField = "Operation";
       }
-      
+
       // Inject dynamic order field and direction
       const soql = `SELECT Id, Operation, Request, Status, StartTime, LogUserId, Application, Location, LogLength FROM ApexLog${whereClause} ORDER BY ${soqlSortField} ${this.sortDirection} NULLS LAST LIMIT ${this.pageSize} OFFSET ${this.pageIndex * this.pageSize}`;
       const query = `/services/data/v${apiVersion}/tooling/query/?q=` + encodeURIComponent(soql);
-      
+
       const res = await sfConn.rest(query);
       const batch = res.records || [];
       this.logs = batch;
@@ -524,10 +524,10 @@ Please structure your response in a clear, organized manner using these sections
         this.logBodies.set(log.Id, text);
         const detail = deriveActionFromBody(text) || parseAction(log.Operation);
         this.actionSummary.set(log.Id, detail);
-        
+
         // Re-sort live if the Action label updates
         if (this.sortColumn === "Action") this.sortLogs();
-        
+
         this.didUpdate();
       } catch (e) {
         // leave the seeded value
@@ -549,10 +549,10 @@ Please structure your response in a clear, organized manner using these sections
         this.logBodies.set(log.Id, text);
         const detail = deriveActionFromBody(text) || parseAction(log.Operation);
         this.actionSummary.set(log.Id, detail);
-        
+
         // Re-sort live if the Action label updates
         if (this.sortColumn === "Action") this.sortLogs();
-        
+
         this.didUpdate(); // Trigger re-render to update filtered results
       })
       .catch(() => { /* ignore */ })
@@ -1255,7 +1255,7 @@ function Filters({model}) {
   const reset = (e) => { e.preventDefault(); model.filters = {userId: "", start: "", end: ""}; model.fetchLogs(true); };
 
   const userOptions = model.userOptions.map(u => ({
-    value: u.id, 
+    value: u.id,
     label: model.getUserDisplayName(u.id)
   }));
 

@@ -188,24 +188,24 @@ export function PageHeader(props) {
             h("span", {
               className: `slds-avatar slds-avatar_circle sfir-user-avatar${userPhotoUrl && !userError ? " sfir-user-avatar-has-photo" : ""}`
             },
-              userError
-                ? h("span", {className: "slds-avatar__initials slds-avatar__initials_inverse", title: "User Error"},
-                  h("span", {className: "slds-icon_container"},
-                    h("svg", {className: "slds-icon slds-icon_x-small", "aria-hidden": "true", style: {fill: "var(--slds-g-color-error-1)"}},
-                      h("use", {xlinkHref: "symbols.svg#warning"})
-                    )
+            userError
+              ? h("span", {className: "slds-avatar__initials slds-avatar__initials_inverse", title: "User Error"},
+                h("span", {className: "slds-icon_container"},
+                  h("svg", {className: "slds-icon slds-icon_x-small", "aria-hidden": "true", style: {fill: "var(--slds-g-color-error-1)"}},
+                    h("use", {xlinkHref: "symbols.svg#warning"})
                   )
                 )
-                : h("abbr", {className: "slds-avatar__initials slds-avatar__initials_inverse"}, userInitials),
-              !userError && userPhotoUrl ? h("img", {
-                className: "slds-avatar__image sfir-user-photo",
-                src: userPhotoUrl,
-                alt: userFullName,
-                onError: (e) => {
-                  e.currentTarget.style.display = "none";
-                  e.currentTarget.parentElement.classList.remove("sfir-user-avatar-has-photo");
-                }
-              }) : null
+              )
+              : h("abbr", {className: "slds-avatar__initials slds-avatar__initials_inverse"}, userInitials),
+            !userError && userPhotoUrl ? h("img", {
+              className: "slds-avatar__image sfir-user-photo",
+              src: userPhotoUrl,
+              alt: userFullName,
+              onError: (e) => {
+                e.currentTarget.style.display = "none";
+                e.currentTarget.parentElement.classList.remove("sfir-user-avatar-has-photo");
+              }
+            }) : null
             ),
             h("section", {
               className: "sfir-display-popover-target slds-popover slds-nubbin_top-right",
