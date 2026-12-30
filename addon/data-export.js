@@ -3591,18 +3591,16 @@ class App extends React.Component {
           const entryElapsed = entry.totalProcessingTime != null
             ? formatDurationMs(entry.totalProcessingTime)
             : (entry.completedAt ? model.bulkElapsed(entry) : "");
-          const sep = key => h("span", {key, className: "slds-m-horizontal_x-small slds-text-color_weak"}, "\u00b7");
           return h("li", {key: entry.jobId, className: "slds-item slds-text-body_small sfir-bulk-history-item"},
             h("div", {className: "slds-grid slds-grid_align-spread slds-grid_vertical-align-center"},
               h("div", {className: "slds-truncate slds-p-right_small", title: entry.query},
                 entry.query ? h("code", {className: "slds-truncate sfir-bulk-history-query"}, entry.query) : null,
-                h("div", {className: "slds-grid slds-grid_vertical-align-center slds-m-top_xxx-small slds-text-color_weak"},
-                  h("span", {}, entry.jobId),
-                  sep("s1"),
-                  h("span", {}, new Date(entry.submittedAt).toLocaleString()),
-                  entryElapsed ? [sep("s1b"), h("span", {key: "el"}, entryElapsed)] : null,
-                  entry.recordCount != null ? [sep("s2"), h("span", {key: "rc"}, `${entry.recordCount.toLocaleString()} record${s(entry.recordCount)}`)] : null,
-                  h("span", {className: `slds-badge slds-theme_${entryTheme} slds-m-left_x-small sfir-bulk-history-badge`}, entry.state)
+                h("div", {className: "sfir-bulk-history-meta slds-m-top_xxx-small slds-text-color_weak"},
+                  h("span", {className: "slds-truncate"}, entry.jobId),
+                  h("span", {className: "slds-truncate"}, new Date(entry.submittedAt).toLocaleString()),
+                  h("span", {className: "slds-truncate"}, entryElapsed || ""),
+                  h("span", {className: "slds-truncate"}, entry.recordCount != null ? `${entry.recordCount.toLocaleString()} record${s(entry.recordCount)}` : ""),
+                  h("span", {className: `slds-badge slds-theme_${entryTheme} sfir-bulk-history-badge`}, entry.state)
                 )
               ),
               entryComplete
@@ -3667,7 +3665,7 @@ class App extends React.Component {
       );
     }
 
-    const field = (label, value) => h("div", {key: label, className: "slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-p-right_small slds-p-bottom_xx-small"},
+    const field = (label, value) => h("div", {key: label, className: "slds-col slds-p-right_large slds-p-bottom_xx-small"},
       h("dt", {className: "slds-text-title slds-truncate"}, label),
       h("dd", {className: "slds-text-body_small slds-truncate", title: String(value)}, value)
     );
