@@ -59,7 +59,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   return false;
 });
 chrome.tabs.onRemoved.addListener(tabId => hostByTab.delete(tabId));
-chrome.action.onClicked.addListener((tab) => {
+chrome.action?.onClicked.addListener((tab) => {
   chrome.runtime.sendMessage({
     msg: "shortcut_pressed", sfHost: hostByTab.get(tab.id), command: "open-popup"
   });
