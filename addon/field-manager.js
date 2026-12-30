@@ -1,4 +1,4 @@
-/* global React ReactDOM field-manager.js */
+/* global React ReactDOM initButton */
 import {sfConn, apiVersion} from "./inspector.js";
 import {PageHeader} from "./components/PageHeader.js";
 import Toast, {copyWithToast, downloadWithToast, hideToast} from "./components/Toast.js";

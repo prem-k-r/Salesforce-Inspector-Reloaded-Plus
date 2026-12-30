@@ -1,3 +1,4 @@
+/* global XLSX */
 import {sfConn, apiVersion} from "./inspector.js";
 
 // Browser polyfill for cross-browser compatibility

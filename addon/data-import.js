@@ -1,4 +1,4 @@
-/* global React ReactDOM */
+/* global React ReactDOM XLSX */
 import {sfConn, apiVersion} from "./inspector.js";
 /* global initButton */
 import {csvParse} from "./csv-parse.js";
