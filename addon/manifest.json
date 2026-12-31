@@ -184,6 +184,9 @@
     },
     "api-statistics": {
       "description": "API Statistics"
+    },
+    "toggle-theme": {
+      "description": "Toggle color theme (Light / Dark)"
     }
   }
 }

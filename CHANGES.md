@@ -2,6 +2,7 @@
 
 ## Version 2.1
 
+- `General` Add full Dark Mode support with a **System / Light / Dark** selector in Options, a quick toggle in the popup footer, and a configurable keyboard shortcut (`Light / Dark`) [feature #64](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/64) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Data Export` Open "Query Record" in a new query tab instead of a new browser tab [feature #1510](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1510) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Data Export` Fix duplicate query tabs created on page reload when opened with a `query` URL parameter, and restore the last active tab on reload [issue #1508](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1508) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Data Export` Fix tab queries not being persisted when selected from History, Saved, or Templates, restore the last active tab (with its saved query) on reload, remove the stray vertical scrollbar on the tab strip, and hide `"from" keyword not found` on an empty editor [issue #1506](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1506) (contribution by [Prem Kumar](https://github.com/prem-k-r))
