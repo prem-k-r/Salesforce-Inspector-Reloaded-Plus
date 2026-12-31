@@ -3601,7 +3601,7 @@ class App extends React.Component {
     if (!job && !this.state.bulkPanelOpen) {
       return null;
     }
-    const historyMax = job ? model.bulkJobHistoryMax() - 1 : model.bulkJobHistoryMax();
+    const historyMax = model.bulkJobHistoryMax() - 1;
     const history = model.bulkJobStore.history.list
       .filter(e => !job || e.jobId !== job.jobId)
       .slice(0, historyMax);
