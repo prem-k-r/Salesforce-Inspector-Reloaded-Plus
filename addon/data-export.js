@@ -4008,6 +4008,19 @@ class App extends React.Component {
                 spellCheck: false,
                 style: {maxHeight: (model.winInnerHeight - 200) + "px"},
                 onChange: this.onQueryInput,
+                onDoubleClick: (e) => {
+                  const el = e.target;
+                  let {selectionStart, selectionEnd, value} = el;
+                  while (selectionEnd > selectionStart && /\s/.test(value[selectionEnd - 1])) {
+                    selectionEnd--;
+                  }
+                  while (selectionStart < selectionEnd && /\s/.test(value[selectionStart])) {
+                    selectionStart++;
+                  }
+                  if (selectionStart !== el.selectionStart || selectionEnd !== el.selectionEnd) {
+                    el.setSelectionRange(selectionStart, selectionEnd);
+                  }
+                },
                 onKeyDown: (e) => {
                   if (e.key === "Alt" && !this.state.isAltPressed) {
                     this.setState({isAltPressed: true});

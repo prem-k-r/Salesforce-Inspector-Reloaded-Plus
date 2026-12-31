@@ -13,6 +13,14 @@
     --slds-g-shadow-outline-focus-1: 0 0 0 2px light-dark(#014486, #5caaff);
 }
 
+:root[data-sfir-theme] .slds-radio_button [type="radio"]:checked + .slds-radio_button__label,
+:root[data-sfir-theme] .slds-radio_button [type="radio"]:checked + .slds-radio_button__label .slds-radio_faux,
+:root[data-sfir-theme] .slds-checkbox_button [type="checkbox"]:checked + .slds-checkbox_button__label,
+:root[data-sfir-theme] .slds-checkbox_button [type="checkbox"]:checked + .slds-checkbox_button__label .slds-checkbox_faux {
+    border-color: var(--slds-g-color-accent-container-1, #066afe);
+    box-shadow: none;
+}
+
 /* SLDS v2 flips neutral-base-100 to #181818 in dark mode, causing dark text on solid colored
    buttons, active radio pills, and status badges. Keep foreground text softly bright. */
 :root.slds-color-scheme--dark .slds-button_brand,
@@ -117,7 +125,7 @@
 
 html:has(body.sfir-prod),
 .sfir-prod {
-    background-color: light-dark(#e0a4b5, #6e1f3a) !important;
+    background-color: light-dark(#e0a4b5, #621d35) !important;
     background-repeat: no-repeat !important;
     background-size: contain !important;
     background-attachment: fixed !important;

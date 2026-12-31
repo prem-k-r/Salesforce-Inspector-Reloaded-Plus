@@ -122,8 +122,11 @@ textarea[hidden] {
 
 .query-editor #query:focus {
   outline: none;
-  border-color: var(--slds-g-color-brand-base-60, #3a96f5);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--slds-g-color-brand-base-50, #0176d3) 28%, transparent);
+  border-color: light-dark(var(--slds-g-color-brand-base-60, #3a96f5), #4a93e6);
+  box-shadow: 0 0 0 2px light-dark(
+    color-mix(in srgb, var(--slds-g-color-brand-base-50, #0176d3) 28%, transparent),
+    rgba(74, 147, 230, 0.24)
+  );
 }
 
 .query-editor #query.query-plain {
@@ -882,7 +885,6 @@ svg.icon:hover {
   background: var(--slds-g-color-surface-1, light-dark(#fff, #1e1e1e));
   border-color: var(--slds-g-color-border-1, light-dark(#dddbda, #444444));
   border-bottom-color: var(--slds-g-color-surface-1, light-dark(#fff, #1e1e1e));
-  margin-bottom: -1px;
 }
 
 .query-tab.active:hover {

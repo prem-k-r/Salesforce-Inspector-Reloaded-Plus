@@ -745,11 +745,11 @@ a:hover:has(.sfir-copy-userid-icon:hover) {
 }
 
 :root.slds-color-scheme--dark .slds-illustration__svg {
-  filter: invert(0.9) hue-rotate(180deg) brightness(1.9);
+  filter: invert(0.9) hue-rotate(180deg) brightness(1.75);
 }
 
 @media (prefers-color-scheme: dark) {
   :root.slds-color-scheme--system .slds-illustration__svg {
-    filter: invert(0.9) hue-rotate(180deg) brightness(1.9);
+    filter: invert(0.9) hue-rotate(180deg) brightness(1.75);
   }
 }
