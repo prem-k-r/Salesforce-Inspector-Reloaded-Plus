@@ -588,6 +588,17 @@ a.icon-url {
   padding: 0;
 }
 
+.all-data-box-inner > .slds-button + .slds-button,
+.all-data-box-inner :not(.slds-button-group) > .slds-button + .slds-button {
+  margin-inline-start: 0;
+  margin-left: 0;
+}
+
+.all-data-box-inner .page-button {
+  margin-top: 0.125rem !important;
+  margin-bottom: 0.125rem !important;
+}
+
 .sfir-id-badge {
   padding: 0.1rem;
   margin-right: var(--sfir-spacing-xs);
