@@ -10,6 +10,7 @@
     --slds-g-color-error-base-40: light-dark(#b60554, #b60554);
     /* SLDS v2 flips neutral-base-30 to #c9c9c9 in dark mode, giving hovered bordered buttons a bright bottom rim. */
     --slds-s-button-bordered-shadow-hover: 0 1.5px 0 0 light-dark(#444444, #6e6e6e);
+    --slds-g-shadow-outline-focus-1: 0 0 0 2px light-dark(#014486, #5caaff);
 }
 
 /* SLDS v2 flips neutral-base-100 to #181818 in dark mode, causing dark text on solid colored
@@ -517,6 +518,7 @@ a.download-salesforce {
 /* Ensures dropdown breaks out of standard constrained containers */
 .sfir-combobox-dropdown {
   z-index: 9999;
+  margin-top: 3px;
 }
 
 .slds-combobox__form-element .slds-input__icon_right {
@@ -532,6 +534,10 @@ a.download-salesforce {
 
 .slds-input.slds-combobox__input {
   padding-inline-start: var(--slds-g-spacing-3);
+}
+
+.slds-combobox_container .slds-combobox:not(.slds-is-open) .slds-combobox__input:focus {
+  box-shadow: none;
 }
 
 /* Elevate the active row and cell so the dropdown floats ABOVE subsequent table rows */
@@ -651,14 +657,8 @@ td:has(.slds-is-open) {
 
 .sfir-combobox-group-header {
   padding-block: var(--slds-g-spacing-1, 0.25rem);
-  background-color: light-dark(
-    var(--slds-g-color-neutral-base-95),
-    var(--slds-g-color-neutral-base-15)
-  );
-  border-bottom: var(--slds-g-sizing-border-1) solid light-dark(
-    var(--slds-g-color-neutral-base-90),
-    var(--slds-g-color-neutral-base-20)
-  );
+  background-color: light-dark(#f3f3f3, #2e2e2e);
+  border-bottom: var(--slds-g-sizing-border-1) solid light-dark(#e5e5e5, #3d3d3d);
 }
 
 .slds-listbox__item + .slds-listbox__item > .sfir-combobox-group-header {
@@ -679,10 +679,7 @@ td:has(.slds-is-open) {
 }
 
 .sfir-query-combobox-dropdown .slds-listbox__item + .slds-listbox__item > .sfir-combobox-option {
-  border-top: var(--slds-g-sizing-border-1) solid light-dark(
-    var(--slds-g-color-neutral-base-90),
-    var(--slds-g-color-neutral-base-20)
-  );
+  border-top: var(--slds-g-sizing-border-1) solid var(--slds-g-color-neutral-base-90);
 }
 
 .sfir-query-combobox-dropdown {
@@ -805,10 +802,7 @@ td:has(.slds-is-open) {
 }
 
 .sfir-bulk-history-item:hover {
-  background-color: light-dark(
-    var(--slds-g-color-neutral-base-95),
-    var(--slds-g-color-neutral-base-15)
-  );
+  background-color: light-dark(#f3f3f3, #2f2f2f);
 }
 
 .sfir-bulk-history-badge {
@@ -843,10 +837,7 @@ td:has(.slds-is-open) {
 .sfir-tab-context-menu .sfir-menu-divider {
   margin-top: var(--slds-g-spacing-1, 0.25rem);
   padding-top: var(--slds-g-spacing-1, 0.25rem);
-  border-top: var(--slds-g-sizing-border-1) solid light-dark(
-    var(--slds-g-color-neutral-base-90),
-    var(--slds-g-color-neutral-base-20)
-  );
+  border-top: var(--slds-g-sizing-border-1) solid var(--slds-g-color-neutral-base-90);
 }
 
 /* Prism syntax highlighting dark mode adaptation (scoped to :root[data-sfir-theme] so it wins even when prism.css loads after sfir.css) */

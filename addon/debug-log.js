@@ -1344,12 +1344,12 @@ function LogsTable({model, hideButtonsOption}) {
     ? filteredCount
     : (total != null
       ? Math.min(total, displayedCountBase)
-      : displayedCountBase);
+      : model.logs.length);
 
   return h("div", {className: "slds-card"},
     h("div", {className: "slds-card__header slds-grid"},
       h("header", {className: "slds-media slds-media_center slds-has-flexi-truncate"},
-        h("div", {className: "slds-media__figure"},
+        h("div", {className: "slds-media__figure slds-m-right_x-small"},
           h("span", {className: "slds-icon_container"},
             h("svg", {className: "slds-icon slds-icon_small slds-icon-text-default", "aria-hidden": "true"},
               h("use", {xlinkHref: "symbols.svg#log_a_call"})
@@ -1358,8 +1358,8 @@ function LogsTable({model, hideButtonsOption}) {
         ),
         // Place title and page size picker side-by-side
         h("div", {className: "slds-media__body"},
-          h("div", {className: "slds-grid slds-grid_vertical-align-center slds-gutters_small"},
-            h("span", {className: ""},
+          h("div", {className: "slds-grid slds-grid_vertical-align-center"},
+            h("span", {style: {minWidth: "10.5rem", fontVariantNumeric: "tabular-nums"}},
               h("h2", {className: "slds-card__header-title"},
                 h("span", {className: "slds-truncate"},
                   model.fetchBodiesSearchTerm && model.fetchBodiesSearchTerm.trim() !== ""
@@ -1372,10 +1372,10 @@ function LogsTable({model, hideButtonsOption}) {
                 )
               )
             ),
-            h("div", {className: "slds-col slds-grow-none"},
+            h("div", {className: "slds-col slds-grow-none slds-m-left_large", style: {display: "flex", alignItems: "center", gap: "0.5rem"}},
+              h("label", {htmlFor: "sfir-page-size", className: "slds-form-element__label slds-m-right_none slds-p-top_none", style: {marginBottom: 0, whiteSpace: "nowrap"}}, "Page size"),
               h(Combobox, {
                 id: "sfir-page-size",
-                label: "Page size",
                 value: String(model.pageSize),
                 options: model.allowedPageSizes.map(v => ({label: String(v), value: String(v)})),
                 onChange: (val) => model.setPageSize(val),

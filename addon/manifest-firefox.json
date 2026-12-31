@@ -9,7 +9,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "sir-plus@pi.q",
-      "strict_min_version": "60.0",
+      "strict_min_version": "120.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
@@ -158,6 +158,9 @@
     },
     "api-statistics": {
       "description": "API Statistics"
+    },
+    "toggle-theme": {
+      "description": "Toggle color theme (Light / Dark)"
     }
   }
 }
