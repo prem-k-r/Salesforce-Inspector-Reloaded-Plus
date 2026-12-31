@@ -141,9 +141,6 @@ class App extends React.PureComponent {
       latestNotesViewed:
         localStorage.getItem("latestReleaseNotesVersionViewed")
           === this.props.addonVersion || browser.extension.inIncognitoContext,
-      useLegacyDownloadMetadata: JSON.parse(
-        localStorage.getItem("useLegacyDlMetadata")
-      ),
       toastConfig: null, // Will hold the complete toast configuration
       showToast: false,
       colorTheme: getColorTheme(),
@@ -426,7 +423,6 @@ class App extends React.PureComponent {
       apiStatisticsHref,
       isFieldsPresent,
       latestNotesViewed,
-      useLegacyDownloadMetadata,
     } = this.state;
     let hostArg = new URLSearchParams();
     hostArg.set("host", sfHost);
@@ -603,7 +599,7 @@ class App extends React.PureComponent {
               )
             ),
             h("div", {className: "slds-col slds-size_1-of-1 slds-p-horizontal_xx-small  slds-m-bottom_xx-small"},
-              h("a", {ref: "metaRetrieveBtn", href: `metadata-retrieve${useLegacyDownloadMetadata ? "-legacy" : ""}.html?${hostArg}`, target: linkTarget, className: "page-button slds-button slds-button_neutral"},
+              h("a", {ref: "metaRetrieveBtn", href: `metadata-retrieve.html?${hostArg}`, target: linkTarget, className: "page-button slds-button slds-button_neutral"},
                 h("span", {}, "Download Meta", h("u", {}, "d"), "ata")
               )
             ),

@@ -388,7 +388,6 @@ class OptionsTabSelector extends React.Component {
               ]
             }
           },
-          {option: Option, props: {type: "toggle", title: "Use legacy version", key: "useLegacyDlMetadata", default: false}},
         ]
       },
       {
