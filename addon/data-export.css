@@ -87,6 +87,40 @@ textarea[hidden] {
   border-radius: 0 8px 8px 8px;
 }
 
+.query-editor #query::-webkit-scrollbar,
+.query-editor .query-highlight::-webkit-scrollbar {
+  width: 10px;
+}
+
+.query-editor #query::-webkit-scrollbar-track,
+.query-editor .query-highlight::-webkit-scrollbar-track {
+  margin-block: 2px 10px;
+  background: transparent;
+}
+
+.query-editor #query::-webkit-scrollbar-thumb,
+.query-editor .query-highlight::-webkit-scrollbar-thumb {
+  background-color: light-dark(
+    var(--slds-g-color-neutral-base-70, #aeaeae),
+    var(--slds-g-color-neutral-base-40, #5c5c5c)
+  );
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.query-editor #query::-webkit-scrollbar-corner,
+.query-editor .query-highlight::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .query-editor #query,
+  .query-editor .query-highlight {
+    scrollbar-width: thin;
+  }
+}
+
 .query-editor #query:focus {
   outline: none;
   border-color: var(--slds-g-color-brand-base-60, #3a96f5);
