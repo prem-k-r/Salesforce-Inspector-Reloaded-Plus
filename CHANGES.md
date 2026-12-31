@@ -2,6 +2,7 @@
 
 ## Version 2.1
 
+- `Data Export` Open "Query Record" in a new query tab instead of a new browser tab [feature #1510](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1510) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Data Export` Fix duplicate query tabs created on page reload when opened with a `query` URL parameter, and restore the last active tab on reload [issue #1508](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1508) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Data Export` Fix tab queries not being persisted when selected from History, Saved, or Templates, restore the last active tab (with its saved query) on reload, remove the stray vertical scrollbar on the tab strip, and hide `"from" keyword not found` on an empty editor [issue #1506](https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1506) (contribution by [Prem Kumar](https://github.com/prem-k-r))
 - `Data Export` & `REST Explorer` Polish query toolbar and tabs UI: move Save Query after the search bar, add a Clear search button, focus the search bar when clicking a source button, add middle-click to close and mouse-wheel horizontal scrolling on query tabs, refine tab/editor styling, and center toggle thumb alignment [PR #1505](https://github.com/tprouvot/Salesforce-Inspector-reloaded/pull/1505) (contribution by [Prem Kumar](https://github.com/prem-k-r))

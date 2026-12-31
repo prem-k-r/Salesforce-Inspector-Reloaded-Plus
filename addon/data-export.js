@@ -1529,6 +1529,7 @@ class Model {
     exportedData.isTooling = vm.isTooling();
     exportedData.describeInfo = vm.describeInfo;
     exportedData.sfHost = vm.sfHost;
+    exportedData.onQueryRecord = (q, useTooling) => vm.openQueryInNewTab(q, useTooling);
     vm.initPerf();
     let query = vm.queryInput.value;
     if (vm.enableQueryTypoFix || vm.enableQueryAutoFormat) {
@@ -2183,6 +2184,15 @@ class Model {
     this.setActiveTab(this.queryTabs.length - 1, previousTab);
     this.saveQueryTabs();
     this.didUpdate();
+  }
+
+  openQueryInNewTab(query, useTooling = false) {
+    const previousTab = this.queryTabs[this.activeTabIndex];
+    const newTabName = `${Model.QUERY_TAB_PREFIX} ${this.getNextQueryTabIndex()}`;
+    this.queryTabs.push({name: newTabName, query, queryApiMode: useTooling ? API_MODE.TOOLING : API_MODE.STANDARD, queryAll: false, results: null, isManuallyRenamed: false});
+    this.setActiveTab(this.queryTabs.length - 1, previousTab);
+    this.saveQueryTabs();
+    this.queryInput?.focus();
   }
 
   removeQueryTab(index) {
